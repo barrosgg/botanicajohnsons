@@ -60,9 +60,9 @@ Layout validado com as 16 receitas, sem rolagem da página em 1280×720, 1366×7
 
 `/economia/` é uma consulta compacta, com filtros, ordenação e paginação que adapta o número de linhas à altura disponível. A tela principal reúne a tabela, contagens e ações; fontes, notas das sugestões, detalhes de cada item e calculadora de compras e vendas abrem em janelas. Os estudos de preços médios por setor foram removidos. O layout procura caber na altura da tela sem rolagem da página; em telas muito baixas ou com zoom, o conteúdo continua acessível.
 
-Por orientação do usuário, a consulta, a calculadora e o CSV ocultam **somente Fazenda Coleta e Fazenda Plantação**. As demais origens permanecem: Coleta, Lenhador, Mineração, Fazenda Venda e Gazeta Comercial. `buildEconomyCatalog` tem 467 referências, todas com cotação da edição XLIV (diretamente ou pela planilha do condado confirmada ou atualizada por ela); 5 são novas na edição XLIV e aparecem com o selo “Novo”. Plantas de Fazenda Venda aparecem sem `(v)`. A exportação inclui todos os resultados dos filtros, não apenas a página atual.
+Por orientação do usuário, a consulta, a calculadora e o CSV ocultam **somente Fazenda Coleta e Fazenda Plantação**. As demais origens permanecem: Coleta, Lenhador, Mineração, Fazenda Venda e Gazeta Comercial. `buildEconomyCatalog` tem 502 referências, todas com cotação da edição XLIX (diretamente ou pela planilha do condado confirmada ou atualizada por ela); 35 são novas na edição XLIX e aparecem com o selo “Novo”. Plantas de Fazenda Venda aparecem sem `(v)`. A exportação inclui todos os resultados dos filtros, não apenas a página atual.
 
-Os dados completos são preservados em `buildPriceCatalog` (530 referências), `county-prices.js`, `gazette.js` e nos arquivos de origem em `data/`. A primeira planilha contém 134 linhas, consolidadas em 132 após remover duas repetições idênticas de Papoula-da-pradaria; o complemento de Coleta contém 16 linhas. Os cinco itens de Fazenda Coleta reenviados são idênticos aos da primeira fonte. Preços unitários e por lote foram conferidos em todas as linhas, sem dividir novamente os valores unitários. “Rosa (coleta)” preserva essa faixa e Humus é padronizado como Húmus. Minérios usam os nomes da nova fonte, com pesquisa pelos nomes anteriores.
+Os dados completos são preservados em `buildPriceCatalog` (568 referências), `county-prices.js`, `gazette.js` e nos arquivos de origem em `data/`. A primeira planilha contém 134 linhas, consolidadas em 132 após remover duas repetições idênticas de Papoula-da-pradaria; o complemento de Coleta contém 16 linhas. Os cinco itens de Fazenda Coleta reenviados são idênticos aos da primeira fonte. Preços unitários e por lote foram conferidos em todas as linhas, sem dividir novamente os valores unitários. “Rosa (coleta)” preserva essa faixa e Humus é padronizado como Húmus. Minérios usam os nomes da nova fonte, com pesquisa pelos nomes anteriores.
 
 Desde a edição XLII não há preços sugeridos: Mel e Tomilho têm cotação. O mecanismo continua disponível para um insumo futuro sem cotação (média simples dos pontos médios de itens correlatos, com notas item por item); sem sugestões, o botão de notas e o filtro de sugeridos ficam ocultos. A tabela também exibe os valores completos por padrão; desmarcar a opção reduz a exibição a duas casas, usando `< $0,01` para valores positivos que arredondariam para zero.
 
@@ -83,7 +83,52 @@ A calculadora tem o seletor de cenário **Mínimo / Mediano / Máximo** (Mediano
 O botão **+100** soma 100 à quantidade, no formulário e em cada linha, até o limite de 1.000.000. No formulário, enquanto o campo mostra o 1 inicial sem edição, o primeiro clique leva a 100, não a 101.
 
 
-## Gazeta Comercial, edição XLIV (vigente)
+## Gazeta Comercial, edição XLIX (vigente)
+
+A edição XLIX (11 de dezembro de 1899) foi transcrita das 16 telas enviadas em 11/12/2026, páginas 1–31 (a página 32 está em branco). É a tabela oficial completa. A barra lateral soma 569 cartões e cada seção bate com o código: Fazendas 66, Botânicos 19, Ateliês 9, Estábulos 9, Hospital 7, Tabacarias 9, Tipografias 17, Fábricas 26, Armazém 29, Armarias 47, Nativos 55, Salões 106 (Cerveja aparece duas vezes na página 18; o catálogo guarda 105), Minérios 13, Coleta 27, Coleta de Fazenda 6, Lenhador 4, Plantação 60 e Venda de Fazenda 60. Cada item alterado traz a faixa da XLIV nos detalhes; os novos têm o selo “Novo”.
+
+**Páginas 1–23 (`gazette.js`).** 411 itens. Mudaram 300 faixas, 31 itens são novos e 79 ficaram iguais (entre eles Mel, Jornal, Pilão, Frasco Vazio, Garrafa de Álcool, Linha de Algodão, todas as Aves e os Lendários). Nenhum item da XLIV saiu.
+
+- **Alta na maioria dos itens:** o ponto médio subiu entre 8% e 17% em 229 das 300 faixas alteradas (mediana: +11,8%). Salões passam de $0,30–$0,35 para $0,34–$0,40. As gemas passam de $2,50–$3,50 para $2,75–$3,85.
+- **Quedas, todas em combos:** Combo Botânicos ($0,18–$0,23 → $0,11–$0,15), Combo Tabacaria ($0,39–$0,50 → $0,20–$0,26), Combo Armazém ($0,48–$0,62 → $0,34–$0,45), Combo Armaria ($1,07–$1,25 → $0,70–$0,80), Combo Ateliê ($0,18–$0,22 → $0,14–$0,17) Combo Tipografia ($0,18–$0,25 → $0,16–$0,21) e Combo Fábrica ($0,21–$0,27 → $0,19–$0,27).
+- **Faixas que ficaram bem mais largas:** Combo Estábulo ($0,16–$0,22 → $0,64–$1,17), Seringa de Reanimação ($0,08–$0,10 → $0,34–$0,92), Estimulante Equino ($0,09–$0,11 → $0,16–$0,20) e Tônico de Cura Equino ($0,15–$0,17 → $0,23–$0,34).
+- **31 novos:** em Fazendas, Capicola Mista, Carne Exótica, Carne Madura, Carne Salgada, Carne Suculenta, Carne de Caça, Carne de Primeira, Carne de Réptil, Carne de Veado, Copa-Lombo, Copa-Lombo Gourmet e seis salames (Bovino, Italiano, Italiano Gourmet, Misto, Suíno e de Javali); em Ateliês, as Bolsas de Caça, de Ervas, de Recursos e de Roupas; em Hospital, Adrenalina; em Tabacarias, Fumo de Mascar; em Nativos, Chifre de Antílope, Erva de Cura, Garra Pequena, Gordura Animal, Pele de Cobra, Pena de Ave Grande, Pena de Ave Pequena (saíra na atualização de 27/10/2026) e Veneno de Cobra.
+- **Mudança de seção:** Tronco de Madeira sai de Lenhador e entra em Fábricas, com o lote de 100 a $0,77–$0,90 (antes $0,70–$0,82).
+- A edição grafa “Garrafa de Alcool”, “Saca”, “Oleo de Girassol” e “Oleo de Milho”; os nomes da casa foram mantidos e a busca encontra as duas grafias.
+
+**Páginas 23–31 (`county-prices.js`).** Preços por lote, como impressos:
+
+- **Plantação:** de $0,45–$0,50 para $0,47–$0,53 o lote de 100; Cannabis, Coca e Papoula-do-ópio de $0,22–$0,25 para $0,23–$0,27. Novo: Oleandro.
+- **Venda de Fazenda:** de $0,60–$0,70 para $0,67–$0,79; as três exceções de $0,30–$0,35 para $0,34–$0,39. Novo: Oleandro.
+- **Coleta:** sementes a $0,25–$0,28; Tomilho, Húmus e Graveto a $0,24–$0,28; Rosa (coleta) a $0,16–$0,22; Minhoca Viva a $1,65–$2,20; Chifre de Cariacu a $15,00–$18,00; Couro de Animal a $0,22–$5,50; Garrafa de Água a $2,10–$4,20. **Banha passa a lote de 10**, a $0,20–$0,30 (antes lote de 100 a $0,22–$0,25). Seiva fica igual. Novos: Erva-amarga e Boleto ($0,24–$0,28) e Ginseng Americano ($0,47–$0,53).
+- **Coleta de Fazenda:** Esterco $0,25–$0,28, Lã $1,01–$1,34, Mocotó $0,11–$0,23 (lote de 20), Ovo $0,56–$0,90 (lote de 50). Entram Leite ($0,44–$0,66) e Mel ($0,44–$0,55), em lote de 10. Como os dois já têm cotação da Gazeta, ficam como “Leite (fazenda)” e “Mel (fazenda)”, no mesmo padrão de “Rosa (coleta)”. O Mel das receitas continua pela Gazeta ($0,04–$0,05).
+- **Lenhador:** Fibra Vegetal $0,24–$0,28, Resina $0,55–$0,77, Tora Ruim $0,20–$0,28, Tora Boa $0,38–$0,55.
+- **Minérios:** Cobre $0,24–$0,28, Ferro $0,33–$0,39, Ouro $0,22–$0,33 (lote de 10), Pedra $0,10–$0,13, Prata $0,18–$0,22 (lote de 20), Quartzo $0,33–$0,55, Enxofre $0,44–$0,66. Carvão e Salitre ficam iguais.
+
+**Efeito na produção.** Lucro bruto de um lote (pior caso / mediano / melhor caso), com as plantas compradas na Venda de Fazenda. Valores em dólar com três casas, sem arredondar ao centavo.
+
+| Receita (lote) | XLIV | XLIX | Situação na XLIX |
+|---|---|---|---|
+| Combo Botânicos (5), comprando os intermediários | -$0,160 / $0,120 / $0,400 | -$0,640 / -$0,355 / -$0,070 | **Prejuízo em todos os cenários** |
+| Combo Botânicos (5), produzindo os intermediários | -$0,735 / -$0,413 / -$0,090 | -$1,176 / -$0,864 / -$0,552 | **Prejuízo em todos os cenários** |
+| Buquê de Rosas, de Lavanda ou de Girassóis (1) | -$0,090 / $0,005 / $0,100 | -$0,077 / $0,031 / $0,139 | Prejuízo no pior caso; margem pequena |
+| Ervas para Defumação (5) | -$0,015 / $0,063 / $0,140 | -$0,049 / $0,066 / $0,180 | Prejuízo no pior caso |
+| Ervas Medicinais (5) | -$0,015 / $0,058 / $0,130 | -$0,039 / $0,041 / $0,120 | Prejuízo no pior caso |
+| Ervas Aromáticas (5) | $0,028 / $0,108 / $0,189 | -$0,003 / $0,114 / $0,231 | Prejuízo no pior caso |
+| Buquê de Flores (5) | -$0,010 / $0,180 / $0,370 | $0,013 / $0,231 / $0,449 | Lucro |
+| Perfume (5) | $0,050 / $0,215 / $0,380 | $0,051 / $0,252 / $0,453 | Lucro |
+| Óleo de Girassol (5) | $0,065 / $0,243 / $0,420 | $0,111 / $0,314 / $0,517 | Lucro |
+| Perfume Silvestre ou de Lavanda (1) | $0,040 / $0,125 / $0,210 | $0,061 / $0,157 / $0,253 | Lucro |
+| Minhocário (1) | $0,350 / $0,521 / $0,691 | $0,439 / $0,645 / $0,850 | Lucro |
+| Fertilizante (50) | $0,365 / $0,630 / $0,894 | $0,356 / $0,621 / $0,887 | Lucro |
+| Ramalhete Silvestre (10) | $0,084 / $0,135 / $0,186 | $0,081 / $0,133 / $0,184 | Lucro |
+| Semente Melhorada (100) | $0,115 / $0,237 / $0,358 | $0,092 / $0,224 / $0,356 | Lucro |
+
+O Combo Botânicos é o único item com prejuízo mesmo no mediano: vende a $0,11–$0,15 por unidade, menos do que custam os dois perfumes, os dois buquês, os dois óleos e a caixa que leva. Vender os intermediários separados rende mais do que montar o combo.
+
+## Gazeta Comercial, edição XLIV (anterior)
+
+Registro da edição anterior, substituída pela XLIX.
 
 A edição XLIV (6 de novembro de 1899) foi transcrita das 29 páginas enviadas em 06/11/2026 (a página 30 está em branco). É a tabela oficial completa: os itens que não constam dela foram removidos. A barra lateral da Gazeta soma 531 cartões e cada seção bate com o código; Salões tem 106 cartões porque Cerveja aparece duas vezes na página 16, e o catálogo guarda 105. Cada item alterado traz a faixa anterior nos detalhes; os novos têm o selo “Novo”.
 
@@ -154,9 +199,9 @@ A edição XLIV (6 de novembro de 1899) foi transcrita das 29 páginas enviadas 
 
 Combo Botânicos (compra os intermediários prontos), Fertilizante, Minhocário e Semente Melhorada não mudam. Valores em dólar com três casas, sem arredondar ao centavo.
 
-## Gazeta Comercial, edição XLII (anterior)
+## Gazeta Comercial, edição XLII
 
-Registro da edição anterior, substituída pela XLIV.
+Registro de edição anterior, substituída pela XLIV.
 
 A edição XLII (25 de outubro de 1899) foi transcrita das 29 páginas enviadas (a página 30 está em branco).
 
@@ -202,7 +247,7 @@ Além das oito receitas originais, conferidas com o livro, entram oito receitas:
 | Ramalhete Silvestre | 10 | 30 s | Rosa 1, Girassol 1, Fibra Vegetal 1 |
 | Semente Melhorada | 100 | 30 s | Semente Selecionada 100, Embalagem de Papel 2, Húmus 10 |
 
-O livro chama o perfume de “Perfume Floral (Silvestre)”; a calculadora usa o nome da Gazeta, “Perfume Silvestre”, para ligar o preço de venda. As Sementes Melhoradas (de Milho, de Cana, de Pimenta e demais variedades) têm a mesma receita e entram como uma só, “Semente Melhorada”, com a faixa da Gazeta. Conforme confirmado pelo usuário, as duas sementes são cotadas por lote de 100: Semente Melhorada a $0,40–$0,60 o lote ($0,004–$0,006 por unidade) e Semente Selecionada a $1,00 o lote de 1.000 ($0,001 por unidade). Cada lote de 100 sementes melhoradas custa $0,24–$0,29 em ingredientes e vende $0,40–$0,60: lucro bruto de $0,12 (pior caso), $0,24 (mediano) e $0,36 (melhor caso).
+O livro chama o perfume de “Perfume Floral (Silvestre)”; a calculadora usa o nome da Gazeta, “Perfume Silvestre”, para ligar o preço de venda. As Sementes Melhoradas (de Milho, de Cana, de Pimenta e demais variedades) têm a mesma receita e entram como uma só, “Semente Melhorada”, com a faixa da Gazeta. Conforme confirmado pelo usuário, as duas sementes são cotadas por lote de 100: Semente Melhorada a $0,40–$0,60 o lote ($0,004–$0,006 por unidade) e Semente Selecionada a $1,00 o lote de 1.000 ($0,001 por unidade). Na edição XLIX, cada lote de 100 sementes melhoradas custa $0,244–$0,308 em ingredientes e vende $0,40–$0,60: lucro bruto de $0,092 (pior caso), $0,224 (mediano) e $0,356 (melhor caso).
 
 Valores negativos aparecem com o sinal antes do símbolo: -$1,20.
 
@@ -231,7 +276,7 @@ O quadro de resultado cruza os três cenários de venda (linhas, com o faturamen
   - O resultado abre com o resumo do cenário selecionado (custo de produção, faturamento e lucro bruto) e segue com a grade venda × custo. Os custos não aparecem mais duplicados.
 - **Economia:**
   - A coluna “Situação” saiu. Os selos “Novo” e “Sugerido” aparecem ao lado da origem.
-  - O filtro “Novidades” mostra só os 5 itens novos da edição XLIV.
+  - O filtro “Novidades” mostra só os 35 itens novos da edição XLIX.
   - As linhas são mais baixas: 10 itens por página em 1366×768.
 - Validado sem rolagem da página em 1280×720, 1366×768, 1920×1080, 800×900 e 375×812.
 
