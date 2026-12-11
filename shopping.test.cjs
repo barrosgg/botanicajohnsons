@@ -23,8 +23,8 @@ const {buildEconomyCatalog,scenarioPrice}=require('./price-catalog.js');
 test('scenarios price units and lots from the source ranges',()=>{
  const catalog=buildEconomyCatalog();
  const girassol=catalog.find(item=>item.name==='Girassol');
- assert.deepEqual(['min','median','max'].map(scenario=>scenarioPrice(girassol,scenario)),[0.6,0.65,0.7]);
- assert.deepEqual(['min','median','max'].map(scenario=>scenarioPrice(girassol,scenario,'lot')),[60,65,70]);
+ assert.deepEqual(['min','median','max'].map(scenario=>scenarioPrice(girassol,scenario)),[0.67,0.73,0.79]);
+ assert.deepEqual(['min','median','max'].map(scenario=>scenarioPrice(girassol,scenario,'lot')),[67,73,79]);
  const suggestion={status:'suggested',suggested:0.325};
  assert.deepEqual(['min','median','max'].map(scenario=>scenarioPrice(suggestion,scenario)),[0.325,0.325,0.325]);
  assert.throws(()=>scenarioPrice(girassol,'average'));
@@ -42,11 +42,11 @@ test('every listed item has a lot: 100 units unless the source prints another si
  const catalog=buildEconomyCatalog();
  assert.ok(catalog.every(item=>item.lotSize>1));
  const perfume=catalog.find(item=>item.name==='Perfume');
- assert.deepEqual([perfume.lotSize,perfume.sourceMin,perfume.sourceMax,perfume.lotDerived],[100,1200,1600,true]);
+ assert.deepEqual([perfume.lotSize,perfume.sourceMin,perfume.sourceMax,perfume.lotDerived],[100,1300,1800,true]);
  assert.ok(perfume.sourceNote.includes('100 × preço unitário'));
- assert.deepEqual(['min','median','max'].map(scenario=>scenarioPrice(perfume,scenario,'lot')),[1200,1400,1600]);
+ assert.deepEqual(['min','median','max'].map(scenario=>scenarioPrice(perfume,scenario,'lot')),[1300,1550,1800]);
  const ouro=catalog.find(item=>item.name==='Ouro'), girassol=catalog.find(item=>item.name==='Girassol');
- assert.deepEqual([ouro.lotSize,ouro.sourceMin,ouro.lotDerived],[10,20,undefined]);
- assert.deepEqual([girassol.lotSize,girassol.sourceMin,girassol.lotDerived],[100,60,undefined]);
- assert.equal(catalog.filter(item=>item.lotDerived).length,368);
+ assert.deepEqual([ouro.lotSize,ouro.sourceMin,ouro.lotDerived],[10,22,undefined]);
+ assert.deepEqual([girassol.lotSize,girassol.sourceMin,girassol.lotDerived],[100,67,undefined]);
+ assert.equal(catalog.filter(item=>item.lotDerived).length,399);
 });

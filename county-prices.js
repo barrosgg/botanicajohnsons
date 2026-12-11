@@ -188,7 +188,7 @@ const xlivLot = row => {
 };
 const absentFromXLIV = new Set(['Café', 'Café (v)']);
 const gazetteXLIVAdditions = [['Semente de Tabaco', 'Coleta', 100, 22, 25]];
-const rows = [
+const xlivRows = [
   ...xliiRows.filter(row => !absentFromXLIV.has(row.name)).map(row => {
     const lot = xlivLot(row);
     if (!lot) return {...row, note: 'Faixa confirmada na Gazeta Comercial XLIV.'};
@@ -197,12 +197,49 @@ const rows = [
   }),
   ...gazetteXLIVAdditions.map(args => ({...quote(...args), source: 'Gazeta Comercial XLIV', isNew: true, note: 'Novo na Gazeta Comercial XLIV.'}))
 ];
+// Gazeta Comercial XLIX (11/12/1899), pages 23–31, is the current complete table. Lot prices in cents, as printed.
+const xlixPlantLot = row => {
+  const base = row.name.replace(/ \(v\)$/, '');
+  const kept = keepPlantLots.has(base);
+  if (row.origin === 'Fazenda Plantação') return kept ? [100, 23, 27] : [100, 47, 53];
+  if (row.origin === 'Fazenda Venda') return kept ? [100, 34, 39] : [100, 67, 79];
+  return null;
+};
+const xlixSeeds = ['Agarita', 'Gaulteria', 'Groselha Dourada', 'Mirtilo-Silvestre', 'Orégano', 'Tabaco', ...seeds];
+const gazetteXLIXChanges = {
+  'Carvão Bruto': [100, 13, 15], 'Cobre': [100, 24, 28], 'Ferro': [100, 33, 39], 'Ouro': [10, 22, 33],
+  'Pedra': [100, 10, 13], 'Prata': [20, 18, 22], 'Quartzo': [100, 33, 55], 'Salitre': [100, 45, 65], 'Enxofre': [100, 44, 66],
+  ...Object.fromEntries(['Diamante', 'Esmeralda', 'Rubi', 'Safira'].map(name => [name, [1, 275, 385]])),
+  'Banha': [10, 20, 30], 'Chifre de Cariacu': [100, 1500, 1800], 'Couro de Animal': [100, 22, 550], 'Garrafa de Água': [100, 210, 420],
+  'Graveto': [100, 24, 28], 'Tomilho': [100, 24, 28], 'Húmus': [100, 24, 28], 'Rosa (coleta)': [100, 16, 22], 'Seiva': [100, 22, 25],
+  'Minhoca Viva': [100, 165, 220], ...Object.fromEntries(xlixSeeds.map(seed => [`Semente de ${seed}`, [100, 25, 28]])),
+  'Esterco': [100, 25, 28], 'Lã': [100, 101, 134], 'Mocotó': [20, 11, 23], 'Ovo': [50, 56, 90],
+  'Fibra Vegetal': [100, 24, 28], 'Resina': [100, 55, 77], 'Tora Ruim': [100, 20, 28], 'Tora Boa': [100, 38, 55]
+};
+// Leite and Mel also have a Gazeta quote (Fazendas); like Rosa (coleta), the origin row gets its own name so both stay.
+// XLIX lists Tronco de Madeira in Fábricas (gazette.js), not in Lenhador.
+const absentFromXLIX = new Set(['Tronco de Madeira']);
+const gazetteXLIXAdditions = [
+  ['Erva-amarga', 'Coleta', 100, 24, 28], ['Boleto', 'Coleta', 100, 24, 28], ['Ginseng Americano', 'Coleta', 100, 47, 53],
+  ['Leite (fazenda)', 'Fazenda Coleta', 10, 44, 66, 'Leite'], ['Mel (fazenda)', 'Fazenda Coleta', 10, 44, 55, 'Mel'],
+  ['Oleandro', 'Fazenda Plantação', 100, 47, 53], ['Oleandro (v)', 'Fazenda Venda', 100, 67, 79]
+];
+const rows = [
+  ...xlivRows.filter(row => !absentFromXLIX.has(row.name)).map(row => {
+    const lot = gazetteXLIXChanges[row.name] || xlixPlantLot(row);
+    const {isNew, ...rest} = row;
+    if (!lot || (lot[0] === row.lotSize && lot[1] === row.sourceMin && lot[2] === row.sourceMax)) return {...rest, note: 'Faixa confirmada na Gazeta Comercial XLIX.'};
+    return {...rest, ...quote(row.name, row.origin, ...lot), source: 'Gazeta Comercial XLIX',
+      note: `Na edição XLIV: ${lotMoney(row.sourceMin)} a ${lotMoney(row.sourceMax)} o lote de ${row.lotSize}.`};
+  }),
+  ...gazetteXLIXAdditions.map(([name, origin, lotSize, min, max, originalName]) => ({...quote(name, origin, lotSize, min, max), ...(originalName && {originalName}), source: 'Gazeta Comercial XLIX', isNew: true, note: 'Novo na Gazeta Comercial XLIX.'}))
+];
 const aliases = {'Carvão':'Carvão Bruto', 'Cobre bruto':'Cobre', 'Ferro bruto':'Ferro', 'Ouro bruto':'Ouro', 'Prata bruta':'Prata'};
 const canonicalName = name => aliases[name] || name;
 function find(name, preferSale = false) {
   const canonical = canonicalName(name);
   return (preferSale && rows.find(row => row.name === canonical + ' (v)' && row.origin === 'Fazenda Venda')) || rows.find(row => row.name === canonical);
 }
-return {rows, spreadsheetRows, absentFromXLII, absentFromXLIV, aliases, canonicalName, find};
+return {rows, spreadsheetRows, absentFromXLII, absentFromXLIV, absentFromXLIX, aliases, canonicalName, find};
 })();
 if (typeof module !== 'undefined') module.exports = CountyPrices;
