@@ -297,3 +297,17 @@ O quadro de resultado cruza os três cenários de venda (linhas, com o faturamen
 - **Concluir venda** registra o valor cobrado na mensagem, libera o caixa e permite desfazer.
 
 A lógica testável está em `pdv/pdv-core.js` (`pdv.test.cjs`). O workflow do GitHub Pages publica a pasta `pdv/`.
+
+## Troca (experimental)
+
+`/troca/` calcula trocas entre itens pelo preço mínimo de cada um: quanto de um item vale uma quantidade de outro, como Esterco por Fertilizante (4 = 1) ou Húmus por Semente Melhorada (5 = 3). Usa o catálogo completo (`buildPriceCatalog()`), com o Esterco e os itens de fazenda; os preços de venda da fazenda aparecem como “(venda)”.
+
+- Digite a quantidade em qualquer lado: a página calcula o outro, mostra a proporção, o valor de cada lado e a sobra.
+- Quando a conta não fecha, o que a Botânica entrega arredonda para baixo e o que recebe, para cima. A sobra fica com a Botânica.
+- “Copiar resumo” gera o texto da troca.
+
+A conta está em `troca/troca-core.js`, em centésimos de centavo inteiros. O workflow do GitHub Pages publica a pasta `troca/`.
+
+## Potrinho
+
+`/potrinho/` traz os Termos de Serviço e a Política de Privacidade do Potrinho, o bot de Discord da Botânica. O bot linka `potrinho/termos.html` e `potrinho/privacidade.html`. O workflow publica a pasta `potrinho/`.

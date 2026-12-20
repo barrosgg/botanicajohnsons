@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Calculadora de troca da Botânica Johnsons: quanto de um item vale uma quantidade de outro, pelo preço mínimo da tabela do condado.">
+  <title>Botânica Johnsons · Troca</title>
+  <link rel="stylesheet" href="../style.css?v=xlix"><link rel="stylesheet" href="troca.css?v=1">
+</head>
+<body class="troca-page">
+<header>
+  <a class="brand" href="../">BOTÂNICA <strong>JOHNSONS</strong><span>Calculadora de troca · experimental</span></a>
+  <p class="price-basis">Preço <strong>mínimo</strong> · Gazeta Comercial XLIX</p>
+  <div class="header-actions"><a class="page-link" href="../">← Planejamento</a><a class="page-link" href="../pdv/">PDV ↗</a><a class="page-link" href="../economia/">Economia ↗</a></div>
+</header>
+<main>
+  <h1>Troca entre itens</h1>
+  <p class="intro">A conta usa o preço mínimo de cada item na tabela do condado. Exemplo: o Esterco vale $0,25 a cada 100 e o Fertilizante, $0,01 cada, então 4 Esterco valem 1 Fertilizante.</p>
+
+  <section class="pairs" aria-labelledby="pairs-title">
+    <h2 id="pairs-title">Trocas comuns</h2>
+    <div class="pair-buttons">
+      <button type="button" data-give="Esterco" data-take="Fertilizante">Esterco → Fertilizante</button>
+      <button type="button" data-give="Húmus" data-take="Semente Melhorada">Húmus → Semente Melhorada</button>
+      <button type="button" data-give="Esterco" data-take="Semente Melhorada">Esterco → Semente Melhorada</button>
+      <button type="button" data-give="Húmus" data-take="Fertilizante">Húmus → Fertilizante</button>
+    </div>
+  </section>
+
+  <form id="trade" class="trade" autocomplete="off" novalidate>
+    <fieldset class="side" id="side-give">
+      <legend><span class="side-title">Recebemos</span><span class="side-note">o que a outra pessoa entrega</span></legend>
+      <label for="give-item">Item</label>
+      <input id="give-item" list="items" value="Esterco" aria-describedby="give-price" spellcheck="false">
+      <label for="give-qty">Quantidade</label>
+      <input id="give-qty" inputmode="numeric" value="1.000" aria-describedby="give-price">
+      <p id="give-price" class="price"></p>
+    </fieldset>
+
+    <button type="button" id="swap" class="swap" aria-label="Inverter: trocar o que recebemos pelo que entregamos">⇄<span>Inverter</span></button>
+
+    <fieldset class="side" id="side-take">
+      <legend><span class="side-title">Entregamos</span><span class="side-note">o que a Botânica dá</span></legend>
+      <label for="take-item">Item</label>
+      <input id="take-item" list="items" value="Fertilizante" aria-describedby="take-price" spellcheck="false">
+      <label for="take-qty">Quantidade</label>
+      <input id="take-qty" inputmode="numeric" aria-describedby="take-price">
+      <p id="take-price" class="price"></p>
+    </fieldset>
+    <datalist id="items"></datalist>
+  </form>
+
+  <section class="result" aria-labelledby="result-title">
+    <h2 id="result-title" class="visually-hidden">Resultado</h2>
+    <p id="result" class="result-main" aria-live="polite"></p>
+    <dl class="result-details">
+      <div><dt>Proporção</dt><dd id="ratio">—</dd></div>
+      <div><dt>Valor de cada lado</dt><dd id="values">—</dd></div>
+      <div><dt>Sobra a favor da Botânica</dt><dd id="rest">—</dd></div>
+    </dl>
+    <p class="rounding">Arredondamento: quando a conta não fecha, o que entregamos arredonda para baixo e o que recebemos, para cima. A sobra fica com a Botânica.</p>
+    <div class="result-actions"><button type="button" id="copy" class="primary">Copiar resumo</button><p id="status" class="status" role="status" aria-live="polite"></p></div>
+  </section>
+</main>
+<script src="../county-prices.js?v=xlix"></script><script src="../data.js?v=xlix"></script><script src="../gazette.js?v=xlix"></script><script src="../price-catalog.js?v=xlix"></script><script src="troca-core.js?v=1"></script><script src="troca.js?v=1"></script>
+</body>
+</html>
