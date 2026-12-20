@@ -9,13 +9,13 @@ test('expanded combo rounds intermediate batches and aggregates',()=>{const r=ca
 const {estimateCosts}=require('./app.js');
 test('combo prices all purchased intermediates with a precise midpoint',()=>{
  const cost=estimateCosts(calculate({combo:5}).totals);
- // XLIX: Perfume 2 × 13–18, Buquê de Flores 2 × 11–17, Óleo de Girassol 2 × 11–17, Caixa de Madeira 12–15 cents.
+ // L: Perfume 2 × 13–18, Buquê de Flores 2 × 11–17, Óleo de Girassol 2 × 11–17, Caixa de Madeira 12–15 cents.
  assert.equal(cost.min,0.82);assert.equal(cost.median,1.005);assert.equal(cost.max,1.19);
  assert.equal(cost.priced,4);assert.deepEqual(cost.missing,[]);
 });
 test('expanded combo charges raw ingredients without double counting intermediates',()=>{
  const cost=estimateCosts(calculate({combo:5},true).totals);
- // Raw inputs: Rosa 15, Girassol 20, Papoula-da-pradaria 10 (Fazenda Venda, XLIX: 0.67–0.79 cent),
+ // Raw inputs: Rosa 15, Girassol 20, Papoula-da-pradaria 10 (Fazenda Venda, L: 0.67–0.79 cent),
  // Garrafa 2 × 4–6, Frasco 7 × 2–3, Cera 2 × 13–17, Linha 5 × 4–6, Mel 5 × 4–5, Caixa de Madeira 12–15.
  // Minimum 30.15 + 8 + 14 + 26 + 20 + 20 + 12 = 130.15 cents; maximum 35.55 + 12 + 21 + 34 + 30 + 25 + 15 = 172.55.
  assert.equal(cost.min,1.3015);assert.equal(cost.median,1.5135);assert.equal(cost.max,1.7255);
@@ -31,16 +31,17 @@ test('unknown prices stay missing and a midpoint is not rounded per unit',()=>{
 const {estimateProfit}=require('./app.js');
 test('profit includes full rounded output and permits a loss',()=>{
  const r=estimateProfit(calculate({combo:1}));
- // XLIX sells Combo Botânicos at 11–15 cents, below its purchased inputs (82–119): a loss in every scenario.
- assert.equal(r.revenue.min,0.55);assert.equal(r.revenue.max,0.75);
- assert.ok(Math.abs(r.profit.min-(-0.64))<1e-10);
- assert.ok(Math.abs(r.profit.median-(-0.355))<1e-10);
- assert.ok(Math.abs(r.profit.max-(-0.07))<1e-10);
+ // L sells Combo Botânicos at 16–20 cents against purchased inputs of 82–119: a loss at the minimum and the
+ // median, a gain only at the maximum.
+ assert.equal(r.revenue.min,0.8);assert.equal(r.revenue.max,1);
+ assert.ok(Math.abs(r.profit.min-(-0.39))<1e-10);
+ assert.ok(Math.abs(r.profit.median-(-0.105))<1e-10);
+ assert.ok(Math.abs(r.profit.max-0.18)<1e-10);
  assert.deepEqual(r.missing,[]);
 });
 test('expanded intermediates generate no extra sales and flag missing costs',()=>{
  const r=estimateProfit(calculate({combo:5},true));
- assert.equal(r.revenue.min,0.55);assert.equal(r.revenue.max,0.75);
+ assert.equal(r.revenue.min,0.8);assert.equal(r.revenue.max,1);
  assert.deepEqual(r.missing,[]);
  // Tomilho is quoted in Coleta since Gazeta XLII, so aromatic herbs are fully priced.
  assert.deepEqual(estimateProfit(calculate({aromaticas:5})).missing,[]);
@@ -70,7 +71,7 @@ test('fertilizer and incense use new official costs without per-unit rounding',(
  // 15 Húmus (Coleta, 0.24–0.28) + 15 Esterco (Fazenda Coleta, 0.25–0.28) + Saca Vazia (4–6), in cents.
  assert.deepEqual(fertilizer,{min:0.1135,median:0.12875,max:0.144,priced:3,missing:[]});
  const incense=estimateCosts(calculate({defumacao:5}).totals);
- // 15 plants at 0.67–0.79 cent (Fazenda Venda, XLIX) + 2 Embalagem de Papel at 6–9 cents.
+ // 15 plants at 0.67–0.79 cent (Fazenda Venda, L) + 2 Embalagem de Papel at 6–9 cents.
  assert.deepEqual(incense,{min:0.2205,median:0.2595,max:0.2985,priced:4,missing:[]});
 });
 
@@ -123,8 +124,8 @@ test('expanded intermediates share batches with the same product ordered directl
  assert.deepEqual([r.batches,r.seconds,r.units],[4,120,8]);
  const p=estimateProfit(r);
  // Revenue sells the 5 combos and the 3 remaining perfumes; the combo's 2 are consumed.
- // 5 × 11–15 + 3 × 13–18 cents.
- assert.deepEqual([p.revenue.min,p.revenue.max],[0.94,1.29]);
+ // 5 × 16–20 + 3 × 13–18 cents.
+ assert.deepEqual([p.revenue.min,p.revenue.max],[1.19,1.54]);
 });
 test('profits subtract exact amounts and half cents round up when formatted',()=>{
  const {formatCost}=require('./app.js');

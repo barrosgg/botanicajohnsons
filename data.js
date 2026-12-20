@@ -21,7 +21,7 @@ const recipes = [
  // Every improved seed variety (de Milho, de Cana, de Pimenta...) shares this recipe.
  {id:'sementeMelhorada',name:'Semente Melhorada',yield:100,ingredients:{'Semente Selecionada':100,'Embalagem de Papel':2,'Húmus':10}}
 ].map(recipe => ({time:30, ...recipe}));
-// Unit prices in cents, transcribed from the supplied Gazeta Comercial tables (edition XLIX).
+// Unit prices in cents, transcribed from the supplied Gazeta Comercial tables (edition L).
 const ingredientPrices = {
  'Perfume':[13,18], 'Buquê de Flores':[11,17], 'Óleo de Girassol':[11,17],
  'Cera de Abelha':[13,17], 'Garrafa de Álcool':[4,6], 'Embalagem de Papel':[6,9],
@@ -31,7 +31,7 @@ const ingredientPrices = {
 // Selling prices per finished unit, in cents (Gazeta Comercial, Botânicos).
 // Semente Melhorada is quoted per lot of 100, so one seed sells for 0.4–0.6 cent.
 const salePrices = {
- perfume:[13,18], oleo:[11,17], fertilizante:[1,2], combo:[11,15],
+ perfume:[13,18], oleo:[11,17], fertilizante:[1,2], combo:[16,20],
  defumacao:[5,8], aromaticas:[6,9], medicinais:[4,6], buque:[11,17],
  perfumeSilvestre:[40,51], perfumeLavanda:[40,51], buqueRosas:[34,46], buqueLavanda:[34,46], buqueGirassois:[34,46], minhocario:[132,155], ramalhete:[1,2], sementeMelhorada:[0.4,0.6]
 };

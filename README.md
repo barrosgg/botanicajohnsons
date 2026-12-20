@@ -60,7 +60,7 @@ Layout validado com as 16 receitas, sem rolagem da página em 1280×720, 1366×7
 
 `/economia/` é uma consulta compacta, com filtros, ordenação e paginação que adapta o número de linhas à altura disponível. A tela principal reúne a tabela, contagens e ações; fontes, notas das sugestões, detalhes de cada item e calculadora de compras e vendas abrem em janelas. Os estudos de preços médios por setor foram removidos. O layout procura caber na altura da tela sem rolagem da página; em telas muito baixas ou com zoom, o conteúdo continua acessível.
 
-Por orientação do usuário, a consulta, a calculadora e o CSV ocultam **somente Fazenda Coleta e Fazenda Plantação**. As demais origens permanecem: Coleta, Lenhador, Mineração, Fazenda Venda e Gazeta Comercial. `buildEconomyCatalog` tem 502 referências, todas com cotação da edição XLIX (diretamente ou pela planilha do condado confirmada ou atualizada por ela); 35 são novas na edição XLIX e aparecem com o selo “Novo”. Plantas de Fazenda Venda aparecem sem `(v)`. A exportação inclui todos os resultados dos filtros, não apenas a página atual.
+Por orientação do usuário, a consulta, a calculadora e o CSV ocultam **somente Fazenda Coleta e Fazenda Plantação**. As demais origens permanecem: Coleta, Lenhador, Mineração, Fazenda Venda e Gazeta Comercial. `buildEconomyCatalog` tem 502 referências, todas com cotação confirmada pela edição L (diretamente ou pela planilha do condado, confirmada ou atualizada pelas edições da Gazeta). A L não trouxe itens novos, então nenhum aparece com o selo “Novo”. Plantas de Fazenda Venda aparecem sem `(v)`. A exportação inclui todos os resultados dos filtros, não apenas a página atual.
 
 Os dados completos são preservados em `buildPriceCatalog` (568 referências), `county-prices.js`, `gazette.js` e nos arquivos de origem em `data/`. A primeira planilha contém 134 linhas, consolidadas em 132 após remover duas repetições idênticas de Papoula-da-pradaria; o complemento de Coleta contém 16 linhas. Os cinco itens de Fazenda Coleta reenviados são idênticos aos da primeira fonte. Preços unitários e por lote foram conferidos em todas as linhas, sem dividir novamente os valores unitários. “Rosa (coleta)” preserva essa faixa e Humus é padronizado como Húmus. Minérios usam os nomes da nova fonte, com pesquisa pelos nomes anteriores.
 
@@ -83,7 +83,29 @@ A calculadora tem o seletor de cenário **Mínimo / Mediano / Máximo** (Mediano
 O botão **+100** soma 100 à quantidade, no formulário e em cada linha, até o limite de 1.000.000. No formulário, enquanto o campo mostra o 1 inicial sem edição, o primeiro clique leva a 100, não a 101.
 
 
-## Gazeta Comercial, edição XLIX (vigente)
+## Gazeta Comercial, edição L (vigente)
+
+A edição L (20 de dezembro de 1899) foi transcrita das telas enviadas em 20/12/2026, páginas 1–31 (a página 32 está em branco). É a tabela oficial completa. A barra lateral soma 569 cartões, como na XLIX, e cada seção bate com o código.
+
+Conferência item a item com a XLIX: 568 itens (Cerveja aparece duas vezes em Salões), 567 iguais e 1 mudança. Nenhum item entrou e nenhum saiu.
+
+- **Única mudança:** Combo Botânicos passa de $0,11–$0,15 para $0,16–$0,20.
+- **Grafias:** a edição continua grafando “Garrafa de Alcool”, “Saca”, “Oleo de Girassol” e “Oleo de Milho”.
+- **Páginas 23–31 (`county-prices.js`):** todas as faixas por lote repetem a XLIX. Cada linha guarda a edição de onde veio o preço e recebe a nota “Faixa confirmada na Gazeta Comercial L.”.
+- **Novidades:** sem itens novos, o filtro “Novidades” da Economia fica vazio nesta edição. O que a XLIX trouxe continua no catálogo, sem o selo “Novo”.
+
+**Efeito na produção.** Só o Combo Botânicos muda. Lucro bruto do lote de 5 (pior caso / mediano / melhor caso), em dólar, sem arredondar ao centavo:
+
+| Combo Botânicos (5) | XLIX | L |
+|---|---|---|
+| Comprando os intermediários | -$0,640 / -$0,355 / -$0,070 | -$0,390 / -$0,105 / $0,180 |
+| Produzindo os intermediários | -$1,176 / -$0,864 / -$0,552 | -$0,9255 / -$0,6135 / -$0,3015 |
+
+O combo ainda dá prejuízo no mediano. Ele vende a $0,16–$0,20 por unidade, e os intermediários comprados para um lote custam $0,82–$1,19. Só há lucro no melhor caso, comprando os intermediários.
+
+## Gazeta Comercial, edição XLIX (anterior)
+
+Registro da edição anterior, substituída pela L.
 
 A edição XLIX (11 de dezembro de 1899) foi transcrita das 16 telas enviadas em 11/12/2026, páginas 1–31 (a página 32 está em branco). É a tabela oficial completa. A barra lateral soma 569 cartões e cada seção bate com o código: Fazendas 66, Botânicos 19, Ateliês 9, Estábulos 9, Hospital 7, Tabacarias 9, Tipografias 17, Fábricas 26, Armazém 29, Armarias 47, Nativos 55, Salões 106 (Cerveja aparece duas vezes na página 18; o catálogo guarda 105), Minérios 13, Coleta 27, Coleta de Fazenda 6, Lenhador 4, Plantação 60 e Venda de Fazenda 60. Cada item alterado traz a faixa da XLIV nos detalhes; os novos têm o selo “Novo”.
 
@@ -126,9 +148,9 @@ A edição XLIX (11 de dezembro de 1899) foi transcrita das 16 telas enviadas em
 
 O Combo Botânicos é o único item com prejuízo mesmo no mediano: vende a $0,11–$0,15 por unidade, menos do que custam os dois perfumes, os dois buquês, os dois óleos e a caixa que leva. Vender os intermediários separados rende mais do que montar o combo.
 
-## Gazeta Comercial, edição XLIV (anterior)
+## Gazeta Comercial, edição XLIV (registro)
 
-Registro da edição anterior, substituída pela XLIX.
+Registro da edição que a XLIX substituiu.
 
 A edição XLIV (6 de novembro de 1899) foi transcrita das 29 páginas enviadas em 06/11/2026 (a página 30 está em branco). É a tabela oficial completa: os itens que não constam dela foram removidos. A barra lateral da Gazeta soma 531 cartões e cada seção bate com o código; Salões tem 106 cartões porque Cerveja aparece duas vezes na página 16, e o catálogo guarda 105. Cada item alterado traz a faixa anterior nos detalhes; os novos têm o selo “Novo”.
 
@@ -276,7 +298,7 @@ O quadro de resultado cruza os três cenários de venda (linhas, com o faturamen
   - O resultado abre com o resumo do cenário selecionado (custo de produção, faturamento e lucro bruto) e segue com a grade venda × custo. Os custos não aparecem mais duplicados.
 - **Economia:**
   - A coluna “Situação” saiu. Os selos “Novo” e “Sugerido” aparecem ao lado da origem.
-  - O filtro “Novidades” mostra só os 35 itens novos da edição XLIX.
+  - O filtro “Novidades” mostra só os itens novos da edição vigente. A L não trouxe nenhum.
   - As linhas são mais baixas: 10 itens por página em 1366×768.
 - Validado sem rolagem da página em 1280×720, 1366×768, 1920×1080, 800×900 e 375×812.
 

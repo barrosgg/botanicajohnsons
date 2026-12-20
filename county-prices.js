@@ -197,7 +197,7 @@ const xlivRows = [
   }),
   ...gazetteXLIVAdditions.map(args => ({...quote(...args), source: 'Gazeta Comercial XLIV', isNew: true, note: 'Novo na Gazeta Comercial XLIV.'}))
 ];
-// Gazeta Comercial XLIX (11/12/1899), pages 23–31, is the current complete table. Lot prices in cents, as printed.
+// Gazeta Comercial XLIX (11/12/1899), pages 23–31. Lot prices in cents, as printed.
 const xlixPlantLot = row => {
   const base = row.name.replace(/ \(v\)$/, '');
   const kept = keepPlantLots.has(base);
@@ -224,7 +224,7 @@ const gazetteXLIXAdditions = [
   ['Leite (fazenda)', 'Fazenda Coleta', 10, 44, 66, 'Leite'], ['Mel (fazenda)', 'Fazenda Coleta', 10, 44, 55, 'Mel'],
   ['Oleandro', 'Fazenda Plantação', 100, 47, 53], ['Oleandro (v)', 'Fazenda Venda', 100, 67, 79]
 ];
-const rows = [
+const xlixRows = [
   ...xlivRows.filter(row => !absentFromXLIX.has(row.name)).map(row => {
     const lot = gazetteXLIXChanges[row.name] || xlixPlantLot(row);
     const {isNew, ...rest} = row;
@@ -234,6 +234,9 @@ const rows = [
   }),
   ...gazetteXLIXAdditions.map(([name, origin, lotSize, min, max, originalName]) => ({...quote(name, origin, lotSize, min, max), ...(originalName && {originalName}), source: 'Gazeta Comercial XLIX', isNew: true, note: 'Novo na Gazeta Comercial XLIX.'}))
 ];
+// Gazeta Comercial L (20/12/1899), pages 23–31, is the current complete table. It repeats every origin
+// table of XLIX, so each row keeps the edition its price came from and is confirmed by L.
+const rows = xlixRows.map(({isNew, ...row}) => ({...row, note: 'Faixa confirmada na Gazeta Comercial L.'}));
 const aliases = {'Carvão':'Carvão Bruto', 'Cobre bruto':'Cobre', 'Ferro bruto':'Ferro', 'Ouro bruto':'Ouro', 'Prata bruta':'Prata'};
 const canonicalName = name => aliases[name] || name;
 function find(name, preferSale = false) {

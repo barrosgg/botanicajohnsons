@@ -10,17 +10,18 @@ const catalog = buildPriceCatalog();
 const item = name => catalog.find(row => row.name === name);
 const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-10, `${actual} != ${expected}`);
 
-test('gazette XLIX entries match the supplied pages and entries absent from it are removed', () => {
+test('gazette L entries match the supplied pages and entries absent from it are removed', () => {
   const sections = rows => rows.reduce((totals, row) => (totals[row.section] = (totals[row.section] || 0) + 1, totals), {});
   assert.equal(gazetteItems.length, 411);
   assert.equal(new Set(gazetteItems.map(row => row.name)).size, 411);
-  assert.ok(gazetteItems.every(row => row.edition === 'XLIX'));
+  assert.ok(gazetteItems.every(row => row.edition === 'L'));
   // Sidebar card counts of the edition; Salões prints Cerveja twice (106 cards).
   assert.deepEqual(sections(gazetteItems), {'Fazendas':66,'Botânicos':19,'Ateliês':9,'Estábulos':9,'Hospital':7,'Tabacarias':9,'Tipografias':17,'Fábricas':26,'Armazém':29,'Armarias':47,'Nativos':55,'Salões':105,'Minérios':13});
   for (const name of ['Polpa de Manga','Pacote de Semente de Agarita','Essência de Fertilidade','Tomahawk','Flecha de Rastreio','Carne de Galinha']) assert.equal(gazetteItems.some(row => row.name === name), false, name);
-  assert.equal(gazetteItems.filter(row => row.isNew).length, 31);
-  assert.ok(gazetteItems.filter(row => row.isNew).every(row => row.sourceNote.includes('Novo na edição XLIX')));
-  assert.equal(gazetteItems.filter(row => /Na edição XLIV: \$/.test(row.sourceNote || '')).length, 301);
+  // L adds no entry and changes one range: Combo Botânicos.
+  assert.equal(gazetteItems.filter(row => row.isNew).length, 0);
+  assert.equal(gazetteItems.filter(row => /Na edição XLIX: \$/.test(row.sourceNote || '')).length, 1);
+  assert.equal(gazetteItems.filter(row => /Na edição XLIV/.test(row.sourceNote || '')).length, 0);
   assert.ok(gazetteItems.filter(row => row.section === 'Salões').every(row => row.min === 34 && row.max === 40));
   const gazette = name => gazetteItems.find(row => row.name === name);
   assert.deepEqual([gazette('Mel').min, gazette('Mel').max], [4, 5]);
@@ -37,27 +38,27 @@ test('gazette XLIX entries match the supplied pages and entries absent from it a
   assert.deepEqual([gazette('Diamante').min, gazette('Diamante').max], [275, 385]);
 });
 
-test('edition XLIX changes 300 ranges, adds 31 Gazeta items and moves Tronco de Madeira to Fábricas', () => {
+test('edition L changes only Combo Botânicos and keeps the XLIX ranges, additions and Tronco de Madeira in Fábricas', () => {
   const gazette = name => gazetteItems.find(row => row.name === name);
-  // A sample per section, as printed in XLIX (cents per unit).
-  const changed = {'Carne Bovina':[27, 38], 'Cera de Abelha':[13, 17], 'Combo Botânicos':[11, 15], 'Perfume':[13, 18], 'Buquê de Rosas':[34, 46],
+  // A sample per section, as printed in XLIX and repeated in L (cents per unit); L raises only Combo Botânicos.
+  const changed = {'Carne Bovina':[27, 38], 'Cera de Abelha':[13, 17], 'Combo Botânicos':[16, 20], 'Perfume':[13, 18], 'Buquê de Rosas':[34, 46],
     'Óleo de Girassol':[11, 17], 'Figurino Sob Medida':[64, 82], 'Estimulante de Cruza':[5175, 6325], 'Kit Cirúrgico':[46, 59], 'Combo Tabacaria':[20, 26],
     'Manual de Cruza':[1094, 1640], 'Madeira Beneficiada':[15, 18], 'Caixa de Madeira':[12, 15], 'Combo Armaria':[70, 80], 'Lanterna':[840, 998],
     'Flecha (N)':[57, 86], 'Tocha':[230, 460], 'Absinto':[34, 40]};
   for (const [name, [min, max]] of Object.entries(changed)) assert.deepEqual([gazette(name).min, gazette(name).max, gazette(name).isNew], [min, max, false], name);
-  // The note gives the XLIV range.
-  assert.equal(gazette('Combo Botânicos').sourceNote, 'Na edição XLIV: $0,18 a $0,23.');
-  assert.equal(gazette('Fósforo').sourceNote, 'Na edição XLIV: $0,10 a $0,13.');
-  assert.ok(gazette('Ouro bruto').sourceNote.endsWith('Na edição XLIV: $0,20 a $0,30 o lote de 10.'));
+  // The note gives the XLIX range of what L changed.
+  assert.equal(gazette('Combo Botânicos').sourceNote, 'Na edição XLIX: $0,11 a $0,15.');
+  assert.ok(!gazette('Ouro bruto').sourceNote.includes('Na edição'));
   // Unchanged ranges carry no note.
-  for (const name of ['Mel', 'Jornal', 'Pilão', 'Frasco Vazio', 'Ave · Águia']) assert.equal(gazette(name).sourceNote, undefined, name);
+  for (const name of ['Mel', 'Jornal', 'Pilão', 'Frasco Vazio', 'Ave · Águia', 'Fósforo']) assert.equal(gazette(name).sourceNote, undefined, name);
   const added = {'Capicola Mista':['Fazendas', 29, 31], 'Salame Bovino':['Fazendas', 48, 52], 'Bolsa de Roupas':['Ateliês', 1450, 1550],
     'Adrenalina':['Hospital', 20, 26], 'Fumo de Mascar':['Tabacarias', 180, 220], 'Pena de Ave Pequena':['Nativos', 10, 13], 'Veneno de Cobra':['Nativos', 13, 16]};
-  for (const [name, [section, min, max]] of Object.entries(added)) assert.deepEqual([gazette(name).section, gazette(name).min, gazette(name).max, gazette(name).isNew], [section, min, max, true], name);
+  // XLIX added these; L keeps them without the “Novo” flag.
+  for (const [name, [section, min, max]] of Object.entries(added)) assert.deepEqual([gazette(name).section, gazette(name).min, gazette(name).max, gazette(name).isNew], [section, min, max, false], name);
   // Tronco de Madeira leaves Lenhador: one catalog entry, in Fábricas, by the lot of 100.
   const tronco = gazette('Tronco de Madeira');
   assert.deepEqual([tronco.section, tronco.lotSize, tronco.sourceMin, tronco.sourceMax, tronco.min, tronco.isNew], ['Fábricas', 100, 77, 90, 0.77, false]);
-  assert.ok(tronco.sourceNote.includes('$0,70 a $0,82 o lote de 100, em Lenhador'));
+  assert.ok(tronco.sourceNote.startsWith('Lote de 100 un.: $0,77 a $0,90 na Gazeta.'));
   assert.equal(county.rows.some(row => row.name === 'Tronco de Madeira'), false);
   assert.deepEqual([gazette('Carne de Ave').min, gazette('Carne de Ave').max, gazette('Carne de Ave').aliases], [10, 13, ['Carne de Galinha']]);
   assert.equal(item('Carne de Galinha'), undefined);
@@ -66,7 +67,7 @@ test('edition XLIX changes 300 ranges, adds 31 Gazeta items and moves Tronco de 
   assert.deepEqual([item('Lanterna').median, item('Vela').median], [919, 27.5]);
 });
 
-test('XLIX origin tables raise every lot, add Oleandro and three Coleta items, and sell Banha by 10', () => {
+test('L confirms the XLIX origin tables: raised lots, Oleandro, three Coleta items and Banha by 10', () => {
   assert.equal(county.spreadsheetRows.length, 148);
   assert.equal(county.rows.length, 170);
   const row = name => county.rows.find(entry => entry.name === name);
@@ -75,7 +76,7 @@ test('XLIX origin tables raise every lot, add Oleandro and three Coleta items, a
   const kept = new Set(['Cannabis', 'Coca', 'Papoula-do-ópio']);
   for (const entry of county.rows.filter(entry => entry.origin === 'Fazenda Plantação')) assert.deepEqual([entry.lotSize, entry.sourceMin, entry.sourceMax], kept.has(entry.name) ? [100, 23, 27] : [100, 47, 53], entry.name);
   for (const entry of county.rows.filter(entry => entry.origin === 'Fazenda Venda')) assert.deepEqual([entry.lotSize, entry.sourceMin, entry.sourceMax], kept.has(entry.name.replace(' (v)', '')) ? [100, 34, 39] : [100, 67, 79], entry.name);
-  assert.deepEqual([row('Rosa (v)').min, row('Rosa (v)').max, row('Rosa (v)').note], [0.67, 0.79, 'Na edição XLIV: $0,60 a $0,70 o lote de 100.']);
+  assert.deepEqual([row('Rosa (v)').min, row('Rosa (v)').max, row('Rosa (v)').note], [0.67, 0.79, 'Faixa confirmada na Gazeta Comercial L.']);
   assert.deepEqual([row('Ovo').lotSize, row('Ovo').sourceMin, row('Ovo').sourceMax], [50, 56, 90]);
   assert.deepEqual([row('Mocotó').lotSize, row('Mocotó').sourceMin, row('Mocotó').sourceMax], [20, 11, 23]);
   assert.deepEqual([row('Banha').lotSize, row('Banha').sourceMin, row('Banha').sourceMax, row('Banha').min], [10, 20, 30, 2]);
@@ -85,12 +86,16 @@ test('XLIX origin tables raise every lot, add Oleandro and three Coleta items, a
   assert.deepEqual([row('Ouro').sourceMin, row('Ouro').sourceMax, row('Prata').sourceMax, row('Diamante').min], [22, 33, 22, 275]);
   for (const entry of county.rows.filter(entry => entry.name.startsWith('Semente de'))) assert.deepEqual([entry.sourceMin, entry.sourceMax], [25, 28], entry.name);
   assert.equal(county.rows.filter(entry => entry.name.startsWith('Semente de')).length, 14);
-  // Seiva, Carvão and Salitre keep their ranges.
-  for (const name of ['Seiva', 'Carvão Bruto', 'Salitre']) assert.equal(row(name).note, 'Faixa confirmada na Gazeta Comercial XLIX.', name);
-  assert.deepEqual(county.rows.filter(entry => entry.isNew).map(entry => [entry.name, entry.origin, entry.lotSize, entry.sourceMin, entry.sourceMax]), [
-    ['Erva-amarga', 'Coleta', 100, 24, 28], ['Boleto', 'Coleta', 100, 24, 28], ['Ginseng Americano', 'Coleta', 100, 47, 53],
-    ['Leite (fazenda)', 'Fazenda Coleta', 10, 44, 66], ['Mel (fazenda)', 'Fazenda Coleta', 10, 44, 55],
-    ['Oleandro', 'Fazenda Plantação', 100, 47, 53], ['Oleandro (v)', 'Fazenda Venda', 100, 67, 79]]);
+  // L repeats every origin table: each row keeps the edition its price came from, confirmed by L.
+  for (const name of ['Seiva', 'Carvão Bruto', 'Salitre']) assert.equal(row(name).note, 'Faixa confirmada na Gazeta Comercial L.', name);
+  assert.ok(county.rows.every(entry => entry.note === 'Faixa confirmada na Gazeta Comercial L.'));
+  // XLIX added these rows; L keeps them without the “Novo” flag.
+  assert.equal(county.rows.filter(entry => entry.isNew).length, 0);
+  const xlixAdditions = ['Erva-amarga', 'Boleto', 'Ginseng Americano', 'Leite (fazenda)', 'Mel (fazenda)', 'Oleandro', 'Oleandro (v)'];
+  assert.deepEqual(xlixAdditions.map(name => [name, row(name).origin, row(name).lotSize, row(name).sourceMin, row(name).sourceMax, row(name).source]), [
+    ['Erva-amarga', 'Coleta', 100, 24, 28, 'Gazeta Comercial XLIX'], ['Boleto', 'Coleta', 100, 24, 28, 'Gazeta Comercial XLIX'], ['Ginseng Americano', 'Coleta', 100, 47, 53, 'Gazeta Comercial XLIX'],
+    ['Leite (fazenda)', 'Fazenda Coleta', 10, 44, 66, 'Gazeta Comercial XLIX'], ['Mel (fazenda)', 'Fazenda Coleta', 10, 44, 55, 'Gazeta Comercial XLIX'],
+    ['Oleandro', 'Fazenda Plantação', 100, 47, 53, 'Gazeta Comercial XLIX'], ['Oleandro (v)', 'Fazenda Venda', 100, 67, 79, 'Gazeta Comercial XLIX']]);
   for (const name of [...county.absentFromXLII, ...county.absentFromXLIV, ...county.absentFromXLIX]) assert.equal(county.rows.some(entry => entry.name === name), false, name);
   assert.ok(row('Café (grão)') && row('Café (grão) (v)'));
   assert.ok(county.rows.every(entry => entry.note));
@@ -206,9 +211,9 @@ test('Economia hides only the two requested farm origins and preserves all other
   const visible=buildEconomyCatalog();
   assert.equal(visible.length,502);
   assert.equal(new Set(visible.map(row=>row.name)).size,502);
-  // 31 new Gazeta items plus Erva-amarga, Boleto, Ginseng Americano and Oleandro (Fazenda Venda); the farm lots stay hidden.
-  assert.equal(visible.filter(row=>row.isNew).length,35);
-  for(const name of ['Boleto','Erva-amarga','Ginseng Americano','Oleandro','Capicola Mista']) assert.ok(visible.find(row=>row.name===name).isNew,name);
+  // L brings nothing new; what XLIX added stays, without the “Novo” flag. The farm lots stay hidden.
+  assert.equal(visible.filter(row=>row.isNew).length,0);
+  for(const name of ['Boleto','Erva-amarga','Ginseng Americano','Oleandro','Capicola Mista']) assert.ok(visible.find(row=>row.name===name),name);
   for(const name of ['Mel (fazenda)','Leite (fazenda)']) assert.equal(visible.some(row=>row.name===name),false,name);
   assert.ok(visible.every(row=>!['Fazenda Coleta','Fazenda Plantação'].includes(row.origin)));
   for(const origin of ['Coleta','Lenhador','Mineração','Fazenda Venda','Gazeta Comercial']) assert.ok(visible.some(row=>row.origin===origin));

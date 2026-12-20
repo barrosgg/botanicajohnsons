@@ -55,7 +55,7 @@ test('a sale saved before a price update follows the new prices, except typed on
  // Saved with the XLII ranges: Vela $0.19–0.21 (median $0.20).
  const lines=[{name:'Vela',quantity:2,price:'0.20000',custom:false},{name:'Isqueiro',quantity:1,price:'0.40000',custom:true}];
  P.repriceLines(lines,byName,'median');
- // XLIX: Vela $0.24–0.31.
+ // L: Vela $0.24–0.31.
  assert.deepEqual(lines.map(line=>line.price),['0.27500','0.40000']);
  P.repriceLines(lines,byName,'max');
  assert.deepEqual(lines.map(line=>line.price),['0.31000','0.40000']);
