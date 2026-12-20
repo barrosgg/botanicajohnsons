@@ -66,3 +66,13 @@ test('a sale saved under a renamed item follows the new name',()=>{
  // An item removed from the edition has no new name; the page drops that line.
  assert.equal(item('Flecha de Rastreio'),undefined);
 });
+
+test('the PDV charges Combo Botânicos at the house price in every scenario', () => {
+  const combo = buildEconomyCatalog().find(item => item.name === 'Combo Botânicos');
+  // The catalog keeps the Gazeta L range and carries the house price.
+  assert.deepEqual([combo.min, combo.max, combo.housePrice], [16, 20, 20]);
+  for (const scenario of ['min', 'median', 'max']) assert.equal(P.unitPrice(combo, scenario), '0.20000', scenario);
+  const perfume = buildEconomyCatalog().find(item => item.name === 'Perfume');
+  assert.equal(perfume.housePrice, undefined);
+  assert.equal(P.unitPrice(perfume, 'min'), '0.13000');
+});

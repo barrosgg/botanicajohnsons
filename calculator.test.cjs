@@ -31,17 +31,17 @@ test('unknown prices stay missing and a midpoint is not rounded per unit',()=>{
 const {estimateProfit}=require('./app.js');
 test('profit includes full rounded output and permits a loss',()=>{
  const r=estimateProfit(calculate({combo:1}));
- // L sells Combo Botânicos at 16–20 cents against purchased inputs of 82–119: a loss at the minimum and the
- // median, a gain only at the maximum.
- assert.equal(r.revenue.min,0.8);assert.equal(r.revenue.max,1);
- assert.ok(Math.abs(r.profit.min-(-0.39))<1e-10);
- assert.ok(Math.abs(r.profit.median-(-0.105))<1e-10);
+ // The Botânica always sells Combo Botânicos at 20 cents (the Gazeta L quotes 16–20); its purchased inputs
+ // cost 82–119 cents: a loss at the minimum and the median, a gain only at the maximum.
+ assert.equal(r.revenue.min,1);assert.equal(r.revenue.max,1);
+ assert.ok(Math.abs(r.profit.min-(-0.19))<1e-10);
+ assert.ok(Math.abs(r.profit.median-(-0.005))<1e-10);
  assert.ok(Math.abs(r.profit.max-0.18)<1e-10);
  assert.deepEqual(r.missing,[]);
 });
 test('expanded intermediates generate no extra sales and flag missing costs',()=>{
  const r=estimateProfit(calculate({combo:5},true));
- assert.equal(r.revenue.min,0.8);assert.equal(r.revenue.max,1);
+ assert.equal(r.revenue.min,1);assert.equal(r.revenue.max,1);
  assert.deepEqual(r.missing,[]);
  // Tomilho is quoted in Coleta since Gazeta XLII, so aromatic herbs are fully priced.
  assert.deepEqual(estimateProfit(calculate({aromaticas:5})).missing,[]);
@@ -124,8 +124,8 @@ test('expanded intermediates share batches with the same product ordered directl
  assert.deepEqual([r.batches,r.seconds,r.units],[4,120,8]);
  const p=estimateProfit(r);
  // Revenue sells the 5 combos and the 3 remaining perfumes; the combo's 2 are consumed.
- // 5 × 16–20 + 3 × 13–18 cents.
- assert.deepEqual([p.revenue.min,p.revenue.max],[1.19,1.54]);
+ // 5 × 20 (house price) + 3 × 13–18 cents.
+ assert.deepEqual([p.revenue.min,p.revenue.max],[1.39,1.54]);
 });
 test('profits subtract exact amounts and half cents round up when formatted',()=>{
  const {formatCost}=require('./app.js');
@@ -144,4 +144,15 @@ test('profit matrix crosses every sale scenario with every cost scenario',()=>{
  // The page's scenarios stay on the anti-diagonal: worst, middle and best case.
  assert.deepEqual(p.profit,{min:p.matrix.min.max,median:p.matrix.median.median,max:p.matrix.max.min});
  assert.ok(p.matrix.max.min>p.matrix.median.median&&p.matrix.median.median>p.matrix.min.max);
+});
+
+test('Combo Botânicos sells at the house price of $0,20 in every scenario',()=>{
+ const {saleRange,salePrices}=require('./app.js');
+ assert.deepEqual(saleRange('combo'),[20,20]);
+ // The Gazeta quote stays available; other products keep their Gazeta range.
+ assert.deepEqual(salePrices.combo,[16,20]);
+ assert.deepEqual(saleRange('perfume'),salePrices.perfume);
+ // 500 Combos = 100 batches: $100,00 of sales in every scenario.
+ const r=estimateProfit(calculate({combo:500}));
+ assert.deepEqual([r.revenue.min,r.revenue.median,r.revenue.max],[100,100,100]);
 });

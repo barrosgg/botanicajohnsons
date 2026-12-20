@@ -44,7 +44,10 @@ for (const name of new Set(recipes.flatMap(recipe => Object.keys(recipe.ingredie
  ingredientPrices[name] = [updated.min, updated.max];
  ingredientPriceSources[name] = {name: updated.name, origin: updated.origin};
 }
+// The Botânica's own selling price, in cents per unit, for every scenario of the Planejamento and the PDV.
+// Combo Botânicos is always sold at $0,20, whatever the Gazeta range (salePrices keeps the Gazeta quote).
+const housePrices = {combo: 20};
 // Both pages read the same recipe and price source; suggestions stay separate.
-return {recipes, ingredientPrices, salePrices, ingredientPriceSources};
+return {recipes, ingredientPrices, salePrices, housePrices, ingredientPriceSources};
 })();
 if (typeof module !== 'undefined') module.exports = BotanicaData;

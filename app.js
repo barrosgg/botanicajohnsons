@@ -1,4 +1,6 @@
-const {recipes, ingredientPrices, salePrices, ingredientPriceSources} = typeof module !== 'undefined' ? require('./data.js') : BotanicaData;
+const {recipes, ingredientPrices, salePrices, housePrices, ingredientPriceSources} = typeof module !== 'undefined' ? require('./data.js') : BotanicaData;
+// Selling range per unit, in cents: the house price when the Botânica fixes one, else the Gazeta range.
+const saleRange = id => Object.hasOwn(housePrices, id) ? [housePrices[id], housePrices[id]] : salePrices[id];
 function calculate(quantities, expand=false) {
  const totals={}, production=[], pending={};let batches=0,units=0,seconds=0;
  function addIngredients(recipe,count){for(const [name,quantity] of Object.entries(recipe.ingredients))pending[name]=(pending[name]||0)+quantity*count;}
@@ -39,7 +41,7 @@ function estimateProfit(result) {
  for (const item of result.production) {
   if (item.intermediate) continue;
   const recipe=recipes.find(r=>r.name===item.name);
-  const price=salePrices[recipe.id];
+  const price=saleRange(recipe.id);
   // Same 1/10000-dollar scale as costs: sale prices can be fractions of a cent.
   min+=item.produced*Math.round(price[0]*100);
   max+=item.produced*Math.round(price[1]*100);
@@ -57,7 +59,7 @@ function formatCost(value, maximumFractionDigits=2) {
  const text = new Intl.NumberFormat('pt-BR', {minimumFractionDigits:2, maximumFractionDigits}).format(String(Math.abs(value)));
  return (value < 0 && /[1-9]/.test(text) ? '-' : '') + '$' + text;
 }
-if(typeof module!=='undefined')module.exports={recipes,calculate,ingredientPrices,estimateCosts,salePrices,estimateProfit,formatCost};
+if(typeof module!=='undefined')module.exports={recipes,calculate,ingredientPrices,estimateCosts,salePrices,saleRange,estimateProfit,formatCost};
 if (typeof document !== 'undefined') {
   const products = document.getElementById('products');
   const ingredients = document.getElementById('ingredients');
@@ -198,10 +200,11 @@ if (typeof document !== 'undefined') {
       const batches = Math.ceil(amounts[r.id] / r.yield);
       const surplus = batches * r.yield - amounts[r.id];
       const individual = estimateProfit(calculate({[r.id]:amounts[r.id]}, expand.checked));
-      const price=salePrices[r.id];
+      const price=saleRange(r.id);
       const sale={min:price[0]/100,median:(price[0]+price[1])/200,max:price[1]/100};
       document.getElementById(`${r.id}-sale`).textContent=formatCost(sale[scenario],3);
       document.getElementById(`${r.id}-sale`).setAttribute('aria-label',`Venda por unidade no cenário ${scenario === 'min' ? 'mínimo' : scenario === 'max' ? 'máximo' : 'mediano'}: ${formatCost(sale[scenario],3)}`);
+      document.getElementById(`${r.id}-sale`).title=Object.hasOwn(housePrices,r.id)?'Preço da Botânica, igual em todos os cenários.':'';
       document.getElementById(`${r.id}-revenue`).textContent=batches ? formatCost(individual.revenue[scenario]) : '—';
       const profitBox=document.getElementById(`${r.id}-profit`);
       profitBox.textContent=batches ? formatCost(individual.profit[scenario]) + (individual.missing.length ? ' *' : '') : '—';

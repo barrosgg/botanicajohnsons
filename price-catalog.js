@@ -36,6 +36,10 @@ function buildPriceCatalog(data = catalogData) {
     });
     const suggested = references.reduce((sum, ref) => sum + Math.round(ref.min * 100) + Math.round(ref.max * 100), 0) / (references.length * 200);
     return {name, category:'Matéria-prima', section:'Matérias-primas da Botânica', origin:'Estimado por similares', status:'suggested', suggested, references, methodology:reasons[name], usedIn};
+  }).map(item => {
+    // The house price (cents per unit) rides along; min and max stay the Gazeta range.
+    const product = recipes.find(r => r.name === item.name);
+    return product && Object.hasOwn(data.housePrices || {}, product.id) ? {...item, housePrice: data.housePrices[product.id]} : item;
   });
 }
 

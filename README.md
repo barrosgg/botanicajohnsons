@@ -96,12 +96,17 @@ Conferência item a item com a XLIX: 568 itens (Cerveja aparece duas vezes em Sa
 
 **Efeito na produção.** Só o Combo Botânicos muda. Lucro bruto do lote de 5 (pior caso / mediano / melhor caso), em dólar, sem arredondar ao centavo:
 
-| Combo Botânicos (5) | XLIX | L |
-|---|---|---|
-| Comprando os intermediários | -$0,640 / -$0,355 / -$0,070 | -$0,390 / -$0,105 / $0,180 |
-| Produzindo os intermediários | -$1,176 / -$0,864 / -$0,552 | -$0,9255 / -$0,6135 / -$0,3015 |
+| Combo Botânicos (5) | XLIX | L (faixa da Gazeta) | L, preço da Botânica ($0,20) |
+|---|---|---|---|
+| Comprando os intermediários | -$0,640 / -$0,355 / -$0,070 | -$0,390 / -$0,105 / $0,180 | -$0,190 / -$0,005 / $0,180 |
+| Produzindo os intermediários | -$1,176 / -$0,864 / -$0,552 | -$0,9255 / -$0,6135 / -$0,3015 | -$0,7255 / -$0,5135 / -$0,3015 |
 
-O combo ainda dá prejuízo no mediano. Ele vende a $0,16–$0,20 por unidade, e os intermediários comprados para um lote custam $0,82–$1,19. Só há lucro no melhor caso, comprando os intermediários.
+Num lote só, produzir os intermediários perde porque sobram 3 perfumes, 3 buquês e 3 óleos sem venda.
+
+**Preço da Botânica para o Combo.** A Botânica vende o Combo Botânicos sempre a $0,20 (`housePrices` em `data.js`). O Planejamento e o PDV usam esse preço em todos os cenários. A Economia e a Troca continuam com a faixa da Gazeta ($0,16–$0,20). Com $0,20, 500 Combos (100 lotes) dão:
+
+- **Comprando os intermediários:** -$19,00 / -$0,50 / $18,00. Os intermediários de um lote custam $0,82–$1,19, e o lote vende $1,00.
+- **Produzindo os intermediários:** $21,98 / $31,36 / $40,74, com 220 lotes de bancada (100 de combo e 40 de cada intermediário).
 
 ## Gazeta Comercial, edição XLIX (anterior)
 

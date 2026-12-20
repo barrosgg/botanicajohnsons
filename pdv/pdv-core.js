@@ -26,8 +26,9 @@ function rankMatches(items, term) {
     .sort((a, b) => a.rank - b.rank).map(entry => entry.item);
 }
 
-// Unit price in dollars, as the five-decimal string the exact totals expect.
-const unitPrice = (item, scenario) => (pricing.scenarioPrice(item, scenario, 'unit') / 100).toFixed(5);
+// Unit price in dollars, as the five-decimal string the exact totals expect. A house price
+// (Combo Botânicos: $0,20) applies to every scenario.
+const unitPrice = (item, scenario) => ((item.housePrice ?? pricing.scenarioPrice(item, scenario, 'unit')) / 100).toFixed(5);
 
 // Exact total in 1/100000 dollar; the amount to charge rounds half up to the cent.
 function saleTotals(lines) {
