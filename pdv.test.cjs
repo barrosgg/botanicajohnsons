@@ -40,6 +40,7 @@ test('every sellable item gets a drawn icon',()=>{
  for(const entry of catalog){const icon=I.iconFor(entry);assert.ok(I.shapes[icon.shape],entry.name);assert.match(icon.tint,/^#/);}
  assert.equal(I.iconFor(item('Perfume de Lavanda')).shape,'perfume');
  assert.equal(I.iconFor(item('Semente de Trigo')).shape,'seed');
+ assert.equal(I.iconFor(item('Anel de Rubi')).shape,'ring');
  // The arrangements of Gazeta LI have their own drawings.
  for(const [name,shape] of Object.entries({'Rosas Vinho':'roses','Margaridas Coral':'daisies','Campestre Azul':'meadow','Buquê de Noiva':'bridal','Cesta de Pétalas':'petals','Arco de Flores':'arch'})) assert.equal(I.iconFor(item(name)).shape,shape,name);
  assert.match(I.svg(item('Rosa')),/^<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"/);

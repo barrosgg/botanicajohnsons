@@ -42,7 +42,7 @@ const recipes = [
 // Botica products quoted by the Gazeta whose recipe has not been transcribed yet: the shop sells them,
 // but the Planejamento cannot plan them. Empty since Arco de Flores was transcribed (24 December 2026).
 const productsWithoutRecipe = [];
-// Unit prices in cents, transcribed from the supplied Gazeta Comercial tables (edition L; Botânicos, LI).
+// Unit prices in cents, transcribed from the supplied Gazeta Comercial tables (edition LI).
 const ingredientPrices = {
  'Perfume':[13,18], 'Buquê de Flores':[11,17], 'Óleo de Girassol':[11,17],
  'Cera de Abelha':[13,17], 'Garrafa de Álcool':[4,6], 'Embalagem de Papel':[6,9],

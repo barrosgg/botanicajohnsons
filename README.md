@@ -53,16 +53,16 @@ O faturamento da produção aparece junto ao lucro bruto em cada produto e no qu
 
 A tela de desktop reúne produção, encomenda e resultado em três painéis. O seletor Mínimo / Mediano / Máximo muda as colunas de venda unitária, faturamento e lucro por produto; o resultado geral mantém os três cenários para comparação. Ingredientes e totais ficam visíveis sem abrir os detalhes. A memória, os lotes/tempo e as regras de cálculo abrem em janelas acessíveis por teclado (Escape fecha). Em telas estreitas, abas alternam os três painéis.
 
-Layout validado com 16 receitas (hoje são 26), sem rolagem da página em 1280×720, 1366×768, 1920×1080 e nas abas em 375×812: a lista de produtos rola dentro do próprio painel. Zoom, tamanhos menores e textos maiores podem exigir rolagem; o conteúdo permanece acessível. Não há bloqueio artificial de rolagem.
+Layout validado com 16 receitas (hoje são 27), sem rolagem da página em 1280×720, 1366×768, 1920×1080 e nas abas em 375×812: a lista de produtos rola dentro do próprio painel. Zoom, tamanhos menores e textos maiores podem exigir rolagem; o conteúdo permanece acessível. Não há bloqueio artificial de rolagem.
 
 
 ## Economia geral
 
 `/economia/` é uma consulta compacta, com filtros, ordenação e paginação que adapta o número de linhas à altura disponível. A tela principal reúne a tabela, contagens e ações; fontes, notas das sugestões, detalhes de cada item e calculadora de compras e vendas abrem em janelas. Os estudos de preços médios por setor foram removidos. O layout procura caber na altura da tela sem rolagem da página; em telas muito baixas ou com zoom, o conteúdo continua acessível.
 
-Por orientação do usuário, a consulta, a calculadora e o CSV ocultam **somente Fazenda Coleta e Fazenda Plantação**. As demais origens permanecem: Coleta, Lenhador, Mineração, Fazenda Venda e Gazeta Comercial. `buildEconomyCatalog` tem 513 referências, todas com cotação da Gazeta: Botânicos pela edição LI e o resto pela L (diretamente ou pela planilha do condado). Os 11 itens que a LI trouxe em Botânicos aparecem com o selo “Novo”. Plantas de Fazenda Venda aparecem sem `(v)`. A exportação inclui todos os resultados dos filtros, não apenas a página atual.
+Por orientação do usuário, a consulta, a calculadora e o CSV ocultam **somente Fazenda Coleta e Fazenda Plantação**. As demais origens permanecem: Coleta, Lenhador, Mineração, Fazenda Venda e Gazeta Comercial. `buildEconomyCatalog` tem 554 referências, todas com cotação da Gazeta LI (diretamente ou pela planilha do condado). Os 52 itens que a LI trouxe aparecem com o selo “Novo”. Plantas de Fazenda Venda aparecem sem `(v)`. A exportação inclui todos os resultados dos filtros, não apenas a página atual.
 
-Os dados completos são preservados em `buildPriceCatalog` (579 referências), `county-prices.js`, `gazette.js` e nos arquivos de origem em `data/`. A primeira planilha contém 134 linhas, consolidadas em 132 após remover duas repetições idênticas de Papoula-da-pradaria; o complemento de Coleta contém 16 linhas. Os cinco itens de Fazenda Coleta reenviados são idênticos aos da primeira fonte. Preços unitários e por lote foram conferidos em todas as linhas, sem dividir novamente os valores unitários. “Rosa (coleta)” preserva essa faixa e Humus é padronizado como Húmus. Minérios usam os nomes da nova fonte, com pesquisa pelos nomes anteriores.
+Os dados completos são preservados em `buildPriceCatalog` (620 referências), `county-prices.js`, `gazette.js` e nos arquivos de origem em `data/`. A primeira planilha contém 134 linhas, consolidadas em 132 após remover duas repetições idênticas de Papoula-da-pradaria; o complemento de Coleta contém 16 linhas. Os cinco itens de Fazenda Coleta reenviados são idênticos aos da primeira fonte. Preços unitários e por lote foram conferidos em todas as linhas, sem dividir novamente os valores unitários. “Rosa (coleta)” preserva essa faixa e Humus é padronizado como Húmus. Minérios usam os nomes da nova fonte, com pesquisa pelos nomes anteriores.
 
 Desde a edição XLII não há preços sugeridos: Mel e Tomilho têm cotação. O mecanismo continua disponível para um insumo futuro sem cotação (média simples dos pontos médios de itens correlatos, com notas item por item); sem sugestões, o botão de notas e o filtro de sugeridos ficam ocultos. A tabela também exibe os valores completos por padrão; desmarcar a opção reduz a exibição a duas casas, usando `< $0,01` para valores positivos que arredondariam para zero.
 
@@ -83,13 +83,21 @@ A calculadora tem o seletor de cenário **Mínimo / Mediano / Máximo** (Mediano
 O botão **+100** soma 100 à quantidade, no formulário e em cada linha, até o limite de 1.000.000. No formulário, enquanto o campo mostra o 1 inicial sem edição, o primeiro clique leva a 100, não a 101.
 
 
-## Gazeta Comercial, edição LI (vigente em Botânicos)
+## Gazeta Comercial, edição LI (vigente)
 
-A edição LI (24 de dezembro de 1899) foi transcrita das telas enviadas em 24/12/2026, **só na seção Botânicos** (30 itens). `sectionEditions`, em `gazette.js`, diz que seção segue que edição.
+A edição LI (24 de dezembro de 1899) foi transcrita das telas enviadas em 24/12/2026, páginas 1–33 (a página 34 está em branco). É a tabela oficial completa. A barra lateral soma 621 cartões, contra 569 da L, e cada uma das 19 seções bate com o código (Cerveja aparece duas vezes em Salões).
 
-- **11 itens novos:** Arco de Flores ($18,00–$22,00), Cesta de Pétalas ($0,80–$1,20) e, a $4,50–$5,50, Buquê de Noiva, Campestre Amarelo e Azul, Margaridas Coral e Violeta e Rosas Amarelas, Damasco, Lilás e Vinho.
-- **Sem mudança:** os outros 19 itens da seção.
-- **O que falta transcrever:** a barra lateral da LI soma 621 cartões, contra 569 da L. Fora Botânicos, são 41 a mais: Joalherias (seção nova, 11), Armarias (+10), Salões (+6), Ateliês (+4), Fazendas (+3), Tipografias (+2), Armazém (+2), Estábulos (+1), Fábricas (+1) e Minérios (+1). Até a transcrição, essas seções seguem a L, e os preços de Tecido, Polpas e Embalagem de Papel usados nas receitas novas também.
+- **52 itens novos:**
+  - **Botânicos (11):** Arco de Flores ($18,00–$22,00), Cesta de Pétalas ($0,80–$1,20) e, a $4,50–$5,50, Buquê de Noiva, Campestre Amarelo e Azul, Margaridas Coral e Violeta e Rosas Amarelas, Damasco, Lilás e Vinho.
+  - **Joalherias (11, seção nova):** Anel de Diamante, de Noivado e de Rubi, Brincos de Esmeralda e de Prata, Broche de Âmbar, Colar de Safira, Corrente de Ouro, Gargantilha do Condado, Medalhão e Pulseira de Cobre.
+  - **Armarias (10):** caixas de munição (AV) e (PP) de Pistola, Repetidora, Revólver e Rifle, Espingarda (S) e Tranquilizante (N).
+  - **Salões (6):** Bolo de Casamento e Caixa de Bombons ($1,80–$2,20), Chá de Gaulteria, Refresco de Agarita, Salada de Frutas e Torta de Mirtilo.
+  - **Ateliês (4):** Coração Mostarda, Musgo, Rosa Antigo e de Linho.
+  - **Fazendas (3):** Geleia de Agarita, Saquinho de Arroz e Xarope de Gaulteria.
+  - **Tipografias (2):** Carta de Amor e Livro do Casal. **Armazém (2):** Cesta de Piquenique e Sombrinha de Renda.
+  - **Estábulos (1):** Carrinho de Bebê. **Fábricas (1):** Berço. **Minérios (1):** Âmbar.
+- **4 faixas mudaram,** todas em Minérios. Na L, as quatro iam de $2,75 a $3,85: Diamante passa a $30,00–$69,00, Esmeralda a $24,00–$56,00, Rubi a $22,00–$51,00 e Safira a $20,00–$46,00.
+- **Nenhum item saiu,** e nenhum preço de ingrediente ou de produto da Botânica mudou em relação ao que já estava no site.
 
 **Receitas novas (livro da Botica).** As onze entram no Planejamento. O Arco de Flores rende 1 e leva 8 Madeiras Beneficiadas, 250 Rosas, 100 Gaulterias, 100 Agaritas, 12 Tecidos e 10 Pregos.
 
@@ -126,7 +134,9 @@ A edição LI (24 de dezembro de 1899) foi transcrita das telas enviadas em 24/1
 
 **Tempo por lote (24/12/2026).** O livro mostra 22 ou 25 segundos nas receitas que usavam 30, e 38 no Minhocário, que usava 45. Catorze foram corrigidas; falta ver as páginas do Ramalhete Silvestre e da Semente Melhorada.
 
-## Gazeta Comercial, edição L (vigente nas demais seções)
+## Gazeta Comercial, edição L (registro)
+
+Registro da edição que a LI substituiu.
 
 A edição L (20 de dezembro de 1899) foi transcrita das telas enviadas em 20/12/2026, páginas 1–31 (a página 32 está em branco). É a tabela oficial completa. A barra lateral soma 569 cartões, como na XLIX, e cada seção bate com o código.
 
@@ -134,7 +144,7 @@ Conferência item a item com a XLIX: 568 itens (Cerveja aparece duas vezes em Sa
 
 - **Única mudança:** Combo Botânicos passa de $0,11–$0,15 para $0,16–$0,20.
 - **Grafias:** a edição continua grafando “Garrafa de Alcool”, “Saca”, “Oleo de Girassol” e “Oleo de Milho”.
-- **Páginas 23–31 (`county-prices.js`):** todas as faixas por lote repetem a XLIX. Cada linha guarda a edição de onde veio o preço e recebe a nota “Faixa confirmada na Gazeta Comercial L.”.
+- **Páginas 23–31 (`county-prices.js`):** todas as faixas por lote repetem a XLIX. Cada linha guarda a edição de onde veio o preço e recebe a nota “Faixa confirmada na Gazeta Comercial L.” (hoje, LI).
 - **Novidades:** sem itens novos, o filtro “Novidades” da Economia fica vazio nesta edição. O que a XLIX trouxe continua no catálogo, sem o selo “Novo”.
 
 **Efeito na produção.** Só o Combo Botânicos muda. Lucro bruto do lote de 5 (pior caso / mediano / melhor caso), em dólar, sem arredondar ao centavo:

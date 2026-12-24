@@ -35,6 +35,7 @@ const shapes = {
   feather: '<path class="t" d="M19 4C12 4 6 9 6 16v3h3c7 0 11-6 10-15z"/><path d="m5 21 9-9M10 15h4M12 12h4"/>',
   bowl: '<path class="t2" d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M3 12h18M9 9c0-1 1-1.5 1-2.5M13 9c0-1 1-1.5 1-2.5"/>',
   gem: '<path class="t" d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M9 4 7 9l5 11 5-11-2-5"/>',
+  ring: '<circle class="t" cx="12" cy="15" r="6"/><circle class="w" cx="12" cy="15" r="3.6"/><path class="t2" d="m8.5 4.5 1.5-2h4l1.5 2L12 9z"/><path d="M8.5 4.5h7"/>',
   basket: '<path class="t2" d="M4 10h16l-2 10H6z"/><path d="m8 10 3-6m5 6-3-6M5 14h14M9 10v10M15 10v10"/>',
   log: '<rect class="t2" x="2.5" y="8.5" width="16" height="8" rx="4"/><ellipse class="t" cx="18.5" cy="12.5" rx="3" ry="4"/><path d="M18.5 12.5h.01M6 11h5M8 14h4"/>',
   coin: '<circle class="t" cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.4-.9-1.4-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2.1-.6-2.5-1.5M12 6.5v11"/>'
@@ -61,7 +62,7 @@ const sections = {
   'Fazendas':['wheat',c.yellow], 'Botânicos':['leaf',c.green], 'Ateliês':['spool',c.blue,c.cream], 'Estábulos':['horseshoe',c.grey],
   'Hospital':['medkit',c.red,c.cream], 'Tabacarias':['pipe',c.brown,c.wood], 'Tipografias':['page',c.grey,c.cream], 'Fábricas':['gear',c.grey,c.cream],
   'Armazém':['crate',c.wood,c.kraft], 'Armarias':['target',c.red,c.cream], 'Nativos':['feather',c.amber], 'Salões':['bowl',c.amber,c.cream],
-  'Minérios':['gem',c.blue], 'Coleta':['basket',c.green,c.kraft], 'Lenhador':['log',c.wood,c.wood]
+  'Joalherias':['ring',c.yellow,c.blue], 'Minérios':['gem',c.blue], 'Coleta':['basket',c.green,c.kraft], 'Lenhador':['log',c.wood,c.wood]
 };
 function iconFor(item) {
   const own = items[item.name]
