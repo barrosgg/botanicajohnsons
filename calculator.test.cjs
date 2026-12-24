@@ -1,6 +1,6 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const {calculate,recipes}=require('./app.js');
 test('twenty-six unique recipes and empty selection',()=>{assert.equal(recipes.length,26);assert.equal(new Set(recipes.map(r=>r.id)).size,26);assert.deepEqual(calculate({}).totals,{});});
-test('rounds perfume to full batches',()=>{const r=calculate({perfume:6});assert.equal(r.units,10);assert.equal(r.totals.Rosa,10);assert.equal(r.totals['Frasco Vazio'],4);});
+test('rounds perfume to full batches',()=>{const r=calculate({perfume:8});assert.equal(r.units,14);assert.equal(r.totals.Rosa,10);assert.equal(r.totals['Frasco Vazio'],4);});
 test('fertilizer yields fifty units',()=>{const r=calculate({fertilizante:51});assert.equal(r.units,100);assert.equal(r.totals['Húmus'],30);assert.equal(r.totals['Saca Vazia'],2);});
 test('shared ingredients aggregate',()=>{const r=calculate({perfume:5,buque:5,oleo:5});assert.equal(r.totals.Rosa,15);assert.equal(r.totals.Girassol,20);assert.equal(r.totals['Frasco Vazio'],7);});
 test('combo lists purchased intermediates by default',()=>{assert.deepEqual(calculate({combo:5}).totals,{'Perfume':2,'Buquê de Flores':2,'Óleo de Girassol':2,'Caixa de Madeira':1});});
@@ -29,19 +29,21 @@ test('unknown prices stay missing and a midpoint is not rounded per unit',()=>{
 });
 
 const {estimateProfit}=require('./app.js');
-test('profit includes full rounded output and permits a loss',()=>{
+test('profit includes the full rounded output',()=>{
  const r=estimateProfit(calculate({combo:1}));
- // The Botânica always sells Combo Botânicos at 20 cents (the Gazeta L quotes 16–20); its purchased inputs
- // cost 82–119 cents: a loss at the minimum and the median, a gain only at the maximum.
- assert.equal(r.revenue.min,1);assert.equal(r.revenue.max,1);
- assert.ok(Math.abs(r.profit.min-(-0.19))<1e-10);
- assert.ok(Math.abs(r.profit.median-(-0.005))<1e-10);
- assert.ok(Math.abs(r.profit.max-0.18)<1e-10);
+ // The Botânica always sells Combo Botânicos at 20 cents (the Gazeta L quotes 16–20), 8 per batch; its purchased
+ // inputs cost 82–119 cents, so even one ordered combo brings the whole batch's $1,60.
+ assert.equal(r.revenue.min,1.6);assert.equal(r.revenue.max,1.6);
+ assert.ok(Math.abs(r.profit.min-0.41)<1e-10);
+ assert.ok(Math.abs(r.profit.median-0.595)<1e-10);
+ assert.ok(Math.abs(r.profit.max-0.78)<1e-10);
  assert.deepEqual(r.missing,[]);
 });
 test('expanded intermediates generate no extra sales and flag missing costs',()=>{
  const r=estimateProfit(calculate({combo:5},true));
- assert.equal(r.revenue.min,1);assert.equal(r.revenue.max,1);
+ assert.equal(r.revenue.min,1.6);assert.equal(r.revenue.max,1.6);
+ // One batch leaves 5 perfumes, 5 bouquets and 4 oils unsold: a loss in the worst case (160 − 172.55 cents).
+ assert.ok(Math.abs(r.profit.min-(-0.1255))<1e-10);
  assert.deepEqual(r.missing,[]);
  // Tomilho is quoted in Coleta since Gazeta XLII, so aromatic herbs are fully priced.
  assert.deepEqual(estimateProfit(calculate({aromaticas:5})).missing,[]);
@@ -52,17 +54,17 @@ test('aromatic and incense herbs aggregate hummingbird sage',()=>{
  assert.deepEqual(calculate({aromaticas:5}).totals,{
   'Orégano':5,'Sálvia-beija-flor':5,'Tomilho':5,'Embalagem de Papel':2,'Pilão':1
  });
- const combined=calculate({aromaticas:6,defumacao:5});
+ const combined=calculate({aromaticas:8,defumacao:8});
  assert.equal(combined.totals['Sálvia-beija-flor'],15);
  assert.equal(combined.totals['Sálvia-do-deserto'],undefined);
 });
 
 test('incense recipe matches supplied card and rounds full batches',()=>{
- assert.equal(recipes.find(r=>r.id==='defumacao').yield,5);
+ assert.equal(recipes.find(r=>r.id==='defumacao').yield,8);
  const expected={'Tabaco':5,'Sálvia-beija-flor':5,'Hortelã-brava':5,'Embalagem de Papel':2};
  assert.deepEqual(calculate({defumacao:5}).totals,expected);
- const r=calculate({defumacao:6});
- assert.equal(r.units,10);assert.equal(r.batches,2);
+ const r=calculate({defumacao:9});
+ assert.equal(r.units,16);assert.equal(r.batches,2);
  assert.deepEqual(r.totals,Object.fromEntries(Object.entries(expected).map(([k,v])=>[k,v*2])));
 });
 
@@ -119,13 +121,13 @@ test('negative amounts put the sign before the currency symbol',()=>{
 });
 test('expanded intermediates share batches with the same product ordered directly',()=>{
  const r=calculate({perfume:3,combo:5},true);
- // 3 Perfumes ordered + 2 inside the combo fit in one batch of 5.
+ // 3 Perfumes ordered + 2 inside the combo fit in one batch of 7.
  assert.equal(r.production.filter(p=>p.name==='Perfume').reduce((n,p)=>n+p.batches,0),1);
- assert.deepEqual([r.batches,r.seconds,r.units],[4,120,8]);
+ assert.deepEqual([r.batches,r.seconds,r.units],[4,120,13]);
  const p=estimateProfit(r);
- // Revenue sells the 5 combos and the 3 remaining perfumes; the combo's 2 are consumed.
- // 5 × 20 (house price) + 3 × 13–18 cents.
- assert.deepEqual([p.revenue.min,p.revenue.max],[1.39,1.54]);
+ // Revenue sells the 8 combos and the 5 remaining perfumes; the combo's 2 are consumed.
+ // 8 × 20 (house price) + 5 × 13–18 cents.
+ assert.deepEqual([p.revenue.min,p.revenue.max],[2.25,2.5]);
 });
 test('profits subtract exact amounts and half cents round up when formatted',()=>{
  const {formatCost}=require('./app.js');
@@ -152,9 +154,9 @@ test('Combo Botânicos sells at the house price of $0,20 in every scenario',()=>
  // The Gazeta quote stays available; other products keep their Gazeta range.
  assert.deepEqual(salePrices.combo,[16,20]);
  assert.deepEqual(saleRange('perfume'),salePrices.perfume);
- // 500 Combos = 100 batches: $100,00 of sales in every scenario.
- const r=estimateProfit(calculate({combo:500}));
- assert.deepEqual([r.revenue.min,r.revenue.median,r.revenue.max],[100,100,100]);
+ // 400 Combos = 50 batches: $80,00 of sales in every scenario.
+ const r=estimateProfit(calculate({combo:400}));
+ assert.deepEqual([r.revenue.min,r.revenue.median,r.revenue.max],[80,80,80]);
 });
 
 test('the arrangements of Gazeta LI follow the book cards',()=>{
@@ -185,4 +187,16 @@ test('Rosas Vinho and Buquê de Noiva cost what a hand calculation gives',()=>{
  const expanded=calculate({buqueNoiva:5},true);
  assert.equal(expanded.totals.Perfume,undefined);
  assert.equal(expanded.totals.Rosa,155);assert.equal(expanded.batches,2);assert.equal(expanded.units,5);
+});
+test('yields follow what the chest log shows per batch',()=>{
+ const measured={perfume:7,oleo:6,combo:8,defumacao:8,aromaticas:7,medicinais:9,buque:7,buqueRosas:2,buqueLavanda:2,buqueGirassois:2,
+  fertilizante:50,ramalhete:10,sementeMelhorada:100};
+ for(const [id,units] of Object.entries(measured)){
+  assert.equal(recipes.find(r=>r.id===id).yield,units,id);
+  assert.deepEqual([calculate({[id]:units}).batches,calculate({[id]:units+1}).batches],[1,2],id);
+ }
+ // Perfume: 7 × 13–18 cents of sales; 10 plants at 0.67–0.79 + 2 Garrafa 4–6 + 2 Frasco 2–3 + 2 Cera 13–17 = 44.7–59.9.
+ const p=estimateProfit(calculate({perfume:7}));
+ assert.deepEqual([p.revenue.min,p.revenue.max],[0.91,1.26]);
+ assert.deepEqual([p.profit.min,p.profit.median,p.profit.max],[0.311,0.562,0.813]);
 });

@@ -10,7 +10,7 @@ Na raiz do repositório:
 python3 -m http.server 3000 --bind 0.0.0.0
 ```
 
-Abra a aplicação pela porta 3000. Informe unidades desejadas: cada receita é arredondada para lotes completos, conforme o rendimento do livro: 5 unidades nas oito receitas originais, 50 no Fertilizante, 10 no Ramalhete Silvestre, 100 na Semente Melhorada, 2 nos Buquês de Rosas, de Lavanda e de Girassóis, 5 nos nove arranjos da Gazeta LI, 10 na Cesta de Pétalas e 1 nos perfumes de Lavanda e Silvestre e no Minhocário. A lista soma ingredientes compartilhados. A opção de produzir ingredientes compostos calcula lotes adicionais de perfume, buquê e óleo e apresenta eventuais excedentes; quando o mesmo produto também é pedido diretamente, os dois usos dividem os mesmos lotes (Perfume 3 + Combo 5 = 1 lote de Perfume), e só o que sobra do consumo do Combo entra como venda. Pilão é contabilizado conforme a quantidade exibida nas receitas; não é presumido reutilizável. O tempo estimado soma o tempo de cada lote (30 segundos; Minhocário, 45; os nove arranjos da Gazeta LI, 25; Cesta de Pétalas, 22), incluindo ingredientes compostos quando habilitados.
+Abra a aplicação pela porta 3000. Informe unidades desejadas: cada receita é arredondada para lotes completos, conforme o rendimento medido no baú ou mostrado no livro: 7 unidades em Perfume, Buquê de Flores e Ervas Aromáticas, 6 no Óleo de Girassol, 8 no Combo Botânicos e nas Ervas para Defumação, 9 nas Ervas Medicinais, 50 no Fertilizante, 10 no Ramalhete Silvestre, 100 na Semente Melhorada, 2 nos Buquês de Rosas, de Lavanda e de Girassóis, 5 nos nove arranjos da Gazeta LI, 10 na Cesta de Pétalas e 1 nos perfumes de Lavanda e Silvestre e no Minhocário. A lista soma ingredientes compartilhados. A opção de produzir ingredientes compostos calcula lotes adicionais de perfume, buquê e óleo e apresenta eventuais excedentes; quando o mesmo produto também é pedido diretamente, os dois usos dividem os mesmos lotes (Perfume 3 + Combo 5 = 1 lote de Perfume), e só o que sobra do consumo do Combo entra como venda. Pilão é contabilizado conforme a quantidade exibida nas receitas; não é presumido reutilizável. O tempo estimado soma o tempo de cada lote (30 segundos; Minhocário, 45; os nove arranjos da Gazeta LI, 25; Cesta de Pétalas, 22), incluindo ingredientes compostos quando habilitados.
 
 Fontes externas são opcionais; há fontes locais de fallback.
 
@@ -103,6 +103,24 @@ A edição LI (24 de dezembro de 1899) foi transcrita das telas enviadas em 24/1
 | Cesta de Pétalas (10) | $2,205 | $5,585 / $7,795 / $10,005 |
 
 **Correção de rendimento.** Os Buquês de Rosas, de Lavanda e de Girassóis rendem 2 por lote, não 1. O livro mostra “rende ×2” em Lavanda e Girassóis; em Rosas, o número vem dos crafts registrados no baú (120 rosas renderam 8 buquês). O lucro mediano do lote passa de $0,031 para $0,431.
+
+**Rendimentos medidos no baú (24/12/2026).** Sete receitas estavam com 5 por lote. O registro do baú, de 26/11 a 23/12/2026, mostra quanto cada craft rendeu de fato: os insumos retirados pelo painel de craft dão o número de lotes, e as quantidades guardadas são quase sempre múltiplos exatos do rendimento.
+
+| Produto | Antes | Agora | Lucro bruto do lote (pior caso / mediano / melhor caso) |
+|---|---|---|---|
+| Perfume | 5 | 7 | $0,311 / $0,562 / $0,813 |
+| Buquê de Flores | 5 | 7 | $0,233 / $0,511 / $0,789 |
+| Óleo de Girassol | 5 | 6 | $0,2205 / $0,4535 / $0,6865 |
+| Ervas Aromáticas | 5 | 7 | $0,117 / $0,264 / $0,411 |
+| Ervas para Defumação | 5 | 8 | $0,1015 / $0,2605 / $0,4195 |
+| Ervas Medicinais | 5 | 9 | $0,1215 / $0,2405 / $0,3595 |
+| Combo Botânicos, a $0,20 | 5 | 8 | $0,410 / $0,595 / $0,780 |
+
+- **O Combo passa a dar lucro** comprando os intermediários prontos. Produzindo os intermediários num lote só, ainda perde no pior caso (-$0,1255), porque sobram 5 perfumes, 5 buquês e 4 óleos.
+- **500 Combos** são 63 lotes (504 unidades, $100,80). Comprando os intermediários, o lucro vai de $25,83 a $49,14; produzindo, de $61,67 a $70,97, com 120 lotes de bancada.
+- **Ervas Medicinais:** só três crafts no registro; os dois mais recentes renderam 9 e o primeiro, 8.
+- **Sem conclusão:** Perfume Silvestre e Perfume de Lavanda continuam com 1 por lote. O registro sugere mais, mas os crafts não são limpos o bastante para dizer quanto.
+- As contas das edições anteriores, abaixo, ficam como registro, com os rendimentos antigos.
 
 ## Gazeta Comercial, edição L (vigente nas demais seções)
 
