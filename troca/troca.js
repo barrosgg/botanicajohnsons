@@ -102,7 +102,7 @@
   $('copy').addEventListener('click', async () => {
     if (!current) return;
     const {give, take, r, p} = current;
-    const text = ['Botânica Johnsons — Troca (preço mínimo, Gazeta Comercial L)', '',
+    const text = ['Botânica Johnsons — Troca (preço mínimo, Gazeta Comercial L; Botânicos, LI)', '',
       `Recebemos: ${count(r.giveQty)} ${give.label} (${money(r.giveValue)})`,
       `Entregamos: ${count(r.takeQty)} ${take.label} (${money(r.takeValue)})`,
       `Proporção: ${count(p.give)} ${give.label} = ${count(p.take)} ${take.label}`,

@@ -1,8 +1,12 @@
 // Cents per unit, transcribed from the Gazeta Comercial screenshots supplied
 // in this conversation (edition L, 20 December 1899, pages 1–23; pages 23–31 are in county-prices.js).
 // L is the complete official table: entries absent from it are removed.
+// Edition LI (24 December 1899) was supplied for Botânicos only: 11 new entries, the other 19 unchanged.
+// Its sidebar also counts more cards in other sections, still to be transcribed; those stay at L.
 // Truncated labels stay explicit; recipe names are kept where the edition spells them differently.
 const gazetteEdition = 'L';
+const latestEdition = 'LI';
+const sectionEditions = {'Botânicos': latestEdition};
 const gazetteSections = {
   "Fazendas": [
     ["Amido de Milho", 4, 6], ["Açúcar Refinado", 5, 8], ["Caixa de Agarita", 25, 30], ["Caixa de Gaulteria", 25, 30],
@@ -24,7 +28,10 @@ const gazetteSections = {
     ["Salame de Javali", 21, 23], ["Óleo de Milho", 5, 8, "Grafado “Oleo de Milho” nas edições XLIX e L."]
   ],
   "Botânicos": [
-    ["Buquê de Flores", 11, 17], ["Buquê de Girassóis", 34, 46], ["Buquê de Lavanda", 34, 46], ["Buquê de Rosas", 34, 46],
+    ["Arco de Flores", 1800, 2200], ["Buquê de Flores", 11, 17], ["Buquê de Girassóis", 34, 46], ["Buquê de Lavanda", 34, 46],
+    ["Buquê de Noiva", 450, 550], ["Buquê de Rosas", 34, 46], ["Campestre Amarelo", 450, 550], ["Campestre Azul", 450, 550],
+    ["Cesta de Pétalas", 80, 120], ["Margaridas Coral", 450, 550], ["Margaridas Violeta", 450, 550], ["Rosas Amarelas", 450, 550],
+    ["Rosas Damasco", 450, 550], ["Rosas Lilás", 450, 550], ["Rosas Vinho", 450, 550],
     ["Combo Botânicos", 16, 20], ["Ervas Aromáticas", 6, 9], ["Ervas Medicinais", 4, 6], ["Ervas para Defumação", 5, 8],
     ["Fertilizante", 1, 2], ["Minhocário", 132, 155], ["Perfume", 13, 18], ["Perfume Silvestre", 40, 51],
     ["Perfume de Lavanda", 40, 51], ["Rainha Mansa", 2, 3], ["Rainha Selvagem", 4, 6], ["Ramalhete Silvestre", 1, 2],
@@ -147,21 +154,22 @@ const previousEdition = 'XLIX';
 const previousRanges = {"Combo Botânicos":[11, 15]};
 // Entries L moved to another section, with the section they left: none.
 const previousSections = {};
-// Entries new in L: none.
-const newInEdition = new Set();
+// Entries new in L: none. New in LI, in Botânicos:
+const newInEdition = new Set(['Arco de Flores', 'Buquê de Noiva', 'Campestre Amarelo', 'Campestre Azul', 'Cesta de Pétalas',
+  'Margaridas Coral', 'Margaridas Violeta', 'Rosas Amarelas', 'Rosas Damasco', 'Rosas Lilás', 'Rosas Vinho']);
 // Searchable names: the edition spelling, an earlier name of a renamed entry, or an update message spelling.
 const gazetteAliases = {"Óleo de Girassol":["Oleo de Girassol"], "Óleo de Milho":["Oleo de Milho"], "Carne de Ave":["Carne de Galinha"], "Combo Tabacaria":["Combo de Tabacaria"], "Semente Melhorada":["Semente Melhorada…", "Semente Melhorada de Milho", "Semente Melhorada de Cana", "Semente Melhorada de Milefólio", "Semente Melhorada de Mirtilo-silvestre", "Semente Melhorada de Pera", "Semente Melhorada de Pimenta", "Semente Melhorada de Repolho", "Semente Melhorada de Tanaceto", "Semente Melhorada de Gaulteria"], "Semente Selecionada":["Semente Selecionada…"], "Garrafa de Álcool":["Garrafa de Alcool"], "Saca Vazia":["Saca"], "Tônico de Cura Equino":["Tônico Cura Equino"], "Lendário · Truta Arco-Íris":["Lendário · Truta Arco-íris"]};
 const gazetteMoney = cents => '$' + (cents / 100).toFixed(2).replace('.', ',');
 const gazetteNote = (name, sourceNote, lotSize = 1) => {
   const before = previousRanges[name];
   return [sourceNote,
-    newInEdition.has(name) && `Novo na edição ${gazetteEdition}.`,
+    newInEdition.has(name) && `Novo na edição ${latestEdition}.`,
     before && `Na edição ${previousEdition}: ${gazetteMoney(before[0])} a ${gazetteMoney(before[1])}${lotSize > 1 ? ` o lote de ${lotSize}` : ''}${previousSections[name] ? `, em ${previousSections[name]}` : ''}.`
   ].filter(Boolean).join(' ') || undefined;
 };
 // The user confirmed mineral prices apply to the displayed lot, not each unit.
 const gazetteItems = [
-  ...Object.entries(gazetteSections).flatMap(([section, rows]) => rows.map(([name, sourceMin, sourceMax, sourceNote, lotSize = 1]) => ({name, min: sourceMin / lotSize, max: sourceMax / lotSize, section, lotSize, sourceMin, sourceMax, edition: gazetteEdition, isNew: newInEdition.has(name), aliases: gazetteAliases[name] || [],
+  ...Object.entries(gazetteSections).flatMap(([section, rows]) => rows.map(([name, sourceMin, sourceMax, sourceNote, lotSize = 1]) => ({name, min: sourceMin / lotSize, max: sourceMax / lotSize, section, lotSize, sourceMin, sourceMax, edition: sectionEditions[section] || gazetteEdition, isNew: newInEdition.has(name), aliases: gazetteAliases[name] || [],
     sourceNote: gazetteNote(name, [sourceNote, lotSize > 1 && `Lote de ${lotSize} un.: ${gazetteMoney(sourceMin)} a ${gazetteMoney(sourceMax)} na Gazeta. Valores da tabela divididos por ${lotSize}, conforme confirmação de que a faixa é por lote.`].filter(Boolean).join(' '), lotSize)})))
 ];
 if (typeof module !== 'undefined') module.exports = {gazetteItems};

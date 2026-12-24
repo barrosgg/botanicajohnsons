@@ -10,16 +10,17 @@ const catalog = buildPriceCatalog();
 const item = name => catalog.find(row => row.name === name);
 const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-10, `${actual} != ${expected}`);
 
-test('gazette L entries match the supplied pages and entries absent from it are removed', () => {
+test('gazette entries match the supplied pages (Botânicos from LI, the rest from L) and absent entries are removed', () => {
   const sections = rows => rows.reduce((totals, row) => (totals[row.section] = (totals[row.section] || 0) + 1, totals), {});
-  assert.equal(gazetteItems.length, 411);
-  assert.equal(new Set(gazetteItems.map(row => row.name)).size, 411);
-  assert.ok(gazetteItems.every(row => row.edition === 'L'));
+  assert.equal(gazetteItems.length, 422);
+  assert.equal(new Set(gazetteItems.map(row => row.name)).size, 422);
+  assert.ok(gazetteItems.every(row => row.edition === (row.section === 'Botânicos' ? 'LI' : 'L')));
   // Sidebar card counts of the edition; Salões prints Cerveja twice (106 cards).
-  assert.deepEqual(sections(gazetteItems), {'Fazendas':66,'Botânicos':19,'Ateliês':9,'Estábulos':9,'Hospital':7,'Tabacarias':9,'Tipografias':17,'Fábricas':26,'Armazém':29,'Armarias':47,'Nativos':55,'Salões':105,'Minérios':13});
+  assert.deepEqual(sections(gazetteItems), {'Fazendas':66,'Botânicos':30,'Ateliês':9,'Estábulos':9,'Hospital':7,'Tabacarias':9,'Tipografias':17,'Fábricas':26,'Armazém':29,'Armarias':47,'Nativos':55,'Salões':105,'Minérios':13});
   for (const name of ['Polpa de Manga','Pacote de Semente de Agarita','Essência de Fertilidade','Tomahawk','Flecha de Rastreio','Carne de Galinha']) assert.equal(gazetteItems.some(row => row.name === name), false, name);
-  // L adds no entry and changes one range: Combo Botânicos.
-  assert.equal(gazetteItems.filter(row => row.isNew).length, 0);
+  // LI adds eleven entries, all in Botânicos; L had changed one range: Combo Botânicos.
+  assert.equal(gazetteItems.filter(row => row.isNew).length, 11);
+  assert.ok(gazetteItems.filter(row => row.isNew).every(row => row.section === 'Botânicos' && row.sourceNote === 'Novo na edição LI.'));
   assert.equal(gazetteItems.filter(row => /Na edição XLIX: \$/.test(row.sourceNote || '')).length, 1);
   assert.equal(gazetteItems.filter(row => /Na edição XLIV/.test(row.sourceNote || '')).length, 0);
   assert.ok(gazetteItems.filter(row => row.section === 'Salões').every(row => row.min === 34 && row.max === 40));
@@ -110,7 +111,7 @@ test('L confirms the XLIX origin tables: raised lots, Oleandro, three Coleta ite
 
 test('catalog covers every gazette entry, product and ingredient exactly once', () => {
   const expected = new Set([...gazetteItems.map(row => county.canonicalName(row.name)), ...county.rows.map(row => row.name), ...recipes.map(r => r.name), ...recipes.flatMap(r => Object.keys(r.ingredients))]);
-  assert.equal(catalog.length, 568);
+  assert.equal(catalog.length, 579);
   assert.deepEqual(new Set(catalog.map(row => row.name)), expected);
   assert.equal(catalog.filter(row => row.status === 'suggested').length, 0);
   for (const row of catalog) assert.ok((row.suggested ?? row.median) > 0);
@@ -209,10 +210,10 @@ test('trade simulation handles profit, loss, missing costs, free sales and inval
 
 test('Economia hides only the two requested farm origins and preserves all other channels', () => {
   const visible=buildEconomyCatalog();
-  assert.equal(visible.length,502);
-  assert.equal(new Set(visible.map(row=>row.name)).size,502);
-  // L brings nothing new; what XLIX added stays, without the “Novo” flag. The farm lots stay hidden.
-  assert.equal(visible.filter(row=>row.isNew).length,0);
+  assert.equal(visible.length,513);
+  assert.equal(new Set(visible.map(row=>row.name)).size,513);
+  // LI brings eleven Botânicos; what XLIX added stays, without the “Novo” flag. The farm lots stay hidden.
+  assert.equal(visible.filter(row=>row.isNew).length,11);
   for(const name of ['Boleto','Erva-amarga','Ginseng Americano','Oleandro','Capicola Mista']) assert.ok(visible.find(row=>row.name===name),name);
   for(const name of ['Mel (fazenda)','Leite (fazenda)']) assert.equal(visible.some(row=>row.name===name),false,name);
   assert.ok(visible.every(row=>!['Fazenda Coleta','Fazenda Plantação'].includes(row.origin)));
@@ -229,4 +230,19 @@ test('Economia hides only the two requested farm origins and preserves all other
   assert.equal(visible.some(row=>row.name==='Esterco'),false);
   assert.deepEqual(ingredientPrices.Esterco,[0.25,0.28]);
   assert.deepEqual(ingredientPrices.Rosa,[0.67,0.79]);
+});
+
+test('edition LI adds eleven Botânicos and keeps the other nineteen ranges', () => {
+  const added = {'Arco de Flores':[1800, 2200], 'Cesta de Pétalas':[80, 120], ...Object.fromEntries(['Buquê de Noiva', 'Campestre Amarelo', 'Campestre Azul',
+    'Margaridas Coral', 'Margaridas Violeta', 'Rosas Amarelas', 'Rosas Damasco', 'Rosas Lilás', 'Rosas Vinho'].map(name => [name, [450, 550]]))};
+  assert.deepEqual(new Set(gazetteItems.filter(row => row.isNew).map(row => row.name)), new Set(Object.keys(added)));
+  for (const [name, [min, max]] of Object.entries(added)) assert.deepEqual([item(name).min, item(name).max, item(name).category], [min, max, 'Produto'], name);
+  const kept = {'Buquê de Flores':[11, 17], 'Buquê de Girassóis':[34, 46], 'Buquê de Lavanda':[34, 46], 'Buquê de Rosas':[34, 46], 'Combo Botânicos':[16, 20],
+    'Ervas Aromáticas':[6, 9], 'Ervas Medicinais':[4, 6], 'Ervas para Defumação':[5, 8], 'Fertilizante':[1, 2], 'Minhocário':[132, 155], 'Perfume':[13, 18],
+    'Perfume Silvestre':[40, 51], 'Perfume de Lavanda':[40, 51], 'Rainha Mansa':[2, 3], 'Rainha Selvagem':[4, 6], 'Ramalhete Silvestre':[1, 2], 'Óleo de Girassol':[11, 17],
+    'Semente Melhorada':[0.4, 0.6], 'Semente Selecionada':[0.1, 0.1]};
+  for (const [name, [min, max]] of Object.entries(kept)) assert.deepEqual([item(name).min, item(name).max], [min, max], name);
+  // Arco de Flores has a price but no transcribed recipe: sold in the PDV, absent from the Planejamento.
+  assert.deepEqual(require('./data.js').productsWithoutRecipe, ['Arco de Flores']);
+  assert.equal(recipes.some(recipe => recipe.name === 'Arco de Flores'), false);
 });

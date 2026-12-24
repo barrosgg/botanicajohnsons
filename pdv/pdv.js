@@ -5,7 +5,7 @@ const lotTag = line => { const label = lotLabel(line.quantity, byName.get(line.n
 const storageKey = 'botanica-pdv-v1';
 
 // The shop's own products come first; every other item is reachable by section or search.
-const botica = BotanicaData.recipes.map(recipe => byName.get(recipe.name)).filter(Boolean);
+const botica = [...BotanicaData.recipes.map(recipe => recipe.name), ...BotanicaData.productsWithoutRecipe].map(name => byName.get(name)).filter(Boolean);
 const icon = (item, className) => PdvIcons.svg(item, className);
 const sections = [...new Set(catalog.map(item => item.section))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 const tabs = [['botica', 'Botica'], ['all', 'Todos'], ...sections.map(section => [section, section])];

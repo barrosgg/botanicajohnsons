@@ -14,6 +14,12 @@ const shapes = {
   sunflower: '<path d="M12 14.5V21M12 18c-2-.2-3.3-1.3-3.8-2.8 2 .1 3.3 1 3.8 2.8z"/><circle class="t" cx="12" cy="8.5" r="6"/><circle class="t2" cx="12" cy="8.5" r="2.8"/><path d="M12 2.5v1.5M12 13v1.5M6 8.5h1.5M16.5 8.5H18M7.8 4.3l1 1M15.2 11.7l1 1M7.8 12.7l1-1M15.2 5.3l1-1"/>',
   lavender: '<path d="M12 21V9M12 17c-2-.5-3.5-2-4-4M12 17c2-.5 3.5-2 4-4"/><ellipse class="t" cx="12" cy="4.5" rx="1.6" ry="2"/><ellipse class="t" cx="10.3" cy="7.6" rx="1.4" ry="1.8"/><ellipse class="t" cx="13.7" cy="7.6" rx="1.4" ry="1.8"/><ellipse class="t" cx="10.5" cy="11" rx="1.3" ry="1.6"/><ellipse class="t" cx="13.5" cy="11" rx="1.3" ry="1.6"/>',
   posy: '<path d="m9 9 3 7 3-7M12 12v4m0 0-2 5m2-5 2 5M10.4 16h3.2"/><circle class="t" cx="8.8" cy="7" r="2.1"/><circle class="t2" cx="15.2" cy="7" r="2.1"/><circle class="t" cx="12" cy="9.8" r="2.1"/>',
+  roses: '<path class="t2" d="m7.5 12.5 4.5 9 4.5-9z"/><circle class="t" cx="8" cy="9" r="3.1"/><circle class="t" cx="16" cy="9" r="3.1"/><circle class="t" cx="12" cy="6" r="3.1"/><path d="M7 9.3c0-1.1 1-1.6 1.7-1.1s.4 1.5-.4 1.6M15 9.3c0-1.1 1-1.6 1.7-1.1s.4 1.5-.4 1.6M11 6.3c0-1.1 1-1.6 1.7-1.1s.4 1.5-.4 1.6M10.2 16.5h3.6"/>',
+  daisies: '<path class="t2" d="m8.5 14 3.5 7.5 3.5-7.5z"/><path d="m9 11 2 3M15 11l-2 3M12 9.5V14"/><circle class="t" cx="7.5" cy="8.5" r="3" stroke-dasharray="1.5 .85"/><circle class="t" cx="16.5" cy="8.5" r="3" stroke-dasharray="1.5 .85"/><circle class="t" cx="12" cy="5.5" r="3" stroke-dasharray="1.5 .85"/><path d="M7.5 8.5h.01M16.5 8.5h.01M12 5.5h.01"/>',
+  meadow: '<path d="M12 21V6.5M12 21 6.8 8.5M12 21l5.2-12.5M9.2 14.5c-1.7.3-3-.4-3.7-1.7M14.8 14.5c1.7.3 3-.4 3.7-1.7"/><path class="t2" d="m9.3 15 2.7 6.5 2.7-6.5z"/><circle class="t" cx="12" cy="4.7" r="2"/><circle class="t" cx="6.2" cy="7" r="2"/><circle class="t" cx="17.8" cy="7" r="2"/>',
+  bridal: '<circle class="t" cx="7.5" cy="9.5" r="2.5"/><circle class="t" cx="16.5" cy="9.5" r="2.5"/><circle class="t" cx="9.5" cy="5.7" r="2.5"/><circle class="t" cx="14.5" cy="5.7" r="2.5"/><circle class="t" cx="12" cy="9.5" r="2.5"/><path d="m9 12.5 3 4.5 3-4.5"/><path class="t2" d="M12 17c-1.5-1.7-4.5-1.5-4.5.3S10.5 19 12 17zM12 17c1.5-1.7 4.5-1.5 4.5.3S13.5 19 12 17z"/><path d="m11.5 17.5-1.5 4M12.5 17.5l1.5 4"/>',
+  petals: '<path d="M5.5 12.5a6.5 7 0 0 1 13 0"/><path class="t" d="M6.5 12.5c0-2 1.3-3 2.8-3s2.3 1.2 2.3 3zM11.6 12.5c0-1.7 1.2-2.6 2.7-2.6s2.7 1 2.7 2.6z"/><path class="t2" d="M4 12.5h16l-2 8H6z"/><path d="M5 16.5h14M9.5 12.5v8M14.5 12.5v8"/>',
+  arch: '<path d="M5 21V11a7 7 0 0 1 14 0v10M8 21V11a4 4 0 0 1 8 0v10M4 21h5M15 21h5"/><circle class="t" cx="6.5" cy="16" r="1.6"/><circle class="t2" cx="6.5" cy="11.5" r="1.6"/><circle class="t" cx="8.2" cy="7.3" r="1.6"/><circle class="t2" cx="12" cy="5.5" r="1.6"/><circle class="t" cx="15.8" cy="7.3" r="1.6"/><circle class="t2" cx="17.5" cy="11.5" r="1.6"/><circle class="t" cx="17.5" cy="16" r="1.6"/>',
   seed: '<rect class="t2" x="6" y="3" width="12" height="18" rx="1.5"/><path d="M6 7h12M12 18v-4.5"/><path class="t" d="M12 13.5c-2 0-3.4-1.4-3.4-3.4 2 0 3.4 1.4 3.4 3.4zM12 15c2 0 3.4-1.4 3.4-3.4-2 0-3.4 1.4-3.4 3.4z"/>',
   wormbox: '<rect class="t2" x="3.5" y="10" width="17" height="10" rx="1"/><path d="M3.5 14h17M8 10v10M16 10v10"/><path class="w" d="M5.5 7.5c1.4-2 2.9-2 4.3 0s2.9 2 4.3 0 2.9-2 4.3 0"/>',
   leaf: '<path class="t" d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14z"/><path d="m5 19 8-8M10 14h3.5M12 12V8.5"/>',
@@ -33,7 +39,7 @@ const shapes = {
   log: '<rect class="t2" x="2.5" y="8.5" width="16" height="8" rx="4"/><ellipse class="t" cx="18.5" cy="12.5" rx="3" ry="4"/><path d="M18.5 12.5h.01M6 11h5M8 14h4"/>',
   coin: '<circle class="t" cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.4-.9-1.4-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2.1-.6-2.5-1.5M12 6.5v11"/>'
 };
-const colors = {rose:'#c2414f', yellow:'#e2a72a', lavender:'#8f74c6', amber:'#d9913a', green:'#6f9a52', herb:'#7d9a5d', kraft:'#d8bd8f', brown:'#7a4b25', pink:'#e39aa8', wood:'#c79b6a', cream:'#efe2c4', red:'#b23a48', grey:'#9aa3a8', blue:'#5a7fa8'};
+const colors = {rose:'#c2414f', yellow:'#e2a72a', lavender:'#8f74c6', amber:'#d9913a', green:'#6f9a52', herb:'#7d9a5d', kraft:'#d8bd8f', brown:'#7a4b25', pink:'#e39aa8', wood:'#c79b6a', cream:'#efe2c4', red:'#b23a48', grey:'#9aa3a8', blue:'#5a7fa8', wine:'#7f2a41', apricot:'#e9a178', lilac:'#b99ad3', coral:'#ea8570', violet:'#8a62b3', ivory:'#f3ead6'};
 const c = colors;
 // Botica products and common plants get their own drawing and colours.
 const items = {
@@ -42,6 +48,10 @@ const items = {
   'Ervas para Defumação':['smudge',c.herb], 'Ervas Aromáticas':['sprig',c.herb], 'Ervas Medicinais':['medleaf',c.herb,c.red],
   'Buquê de Flores':['bouquet',c.pink,c.kraft], 'Buquê de Rosas':['bouquet',c.rose,c.kraft], 'Buquê de Lavanda':['bouquet',c.lavender,c.kraft],
   'Buquê de Girassóis':['bouquet',c.yellow,c.kraft], 'Minhocário':['wormbox',c.pink,c.wood], 'Ramalhete Silvestre':['posy',c.pink,c.yellow],
+  'Rosas Vinho':['roses',c.wine,c.kraft], 'Rosas Damasco':['roses',c.apricot,c.kraft], 'Rosas Amarelas':['roses',c.yellow,c.blue],
+  'Rosas Lilás':['roses',c.lilac,c.kraft], 'Margaridas Coral':['daisies',c.coral,c.kraft], 'Margaridas Violeta':['daisies',c.violet,c.kraft],
+  'Campestre Azul':['meadow',c.blue,c.kraft], 'Campestre Amarelo':['meadow',c.yellow,c.kraft], 'Buquê de Noiva':['bridal',c.ivory,c.pink],
+  'Cesta de Pétalas':['petals',c.rose,c.wood], 'Arco de Flores':['arch',c.pink,c.ivory],
   'Semente Melhorada':['seed',c.green,c.kraft], 'Semente Selecionada':['seed',c.amber,c.cream],
   'Rosa':['rose',c.rose,c.green], 'Rosa (coleta)':['rose',c.rose,c.green], 'Girassol':['sunflower',c.yellow,c.brown], 'Lavanda':['lavender',c.lavender],
   'Mel':['oil',c.amber,c.yellow], 'Tomilho':['sprig',c.herb], 'Húmus':['sack',c.brown,c.kraft], 'Esterco':['sack',c.brown,c.kraft],

@@ -1,6 +1,6 @@
 # Botânica Johnsons
 
-Calculadora web de produção com as 16 receitas do livro da Botica. Sem dependências de instalação.
+Calculadora web de produção com 26 receitas do livro da Botica. Sem dependências de instalação.
 
 ## Executar
 
@@ -10,7 +10,7 @@ Na raiz do repositório:
 python3 -m http.server 3000 --bind 0.0.0.0
 ```
 
-Abra a aplicação pela porta 3000. Informe unidades desejadas: cada receita é arredondada para lotes completos, conforme o rendimento do livro: 5 unidades nas oito receitas originais, 50 no Fertilizante, 10 no Ramalhete Silvestre, 100 na Semente Melhorada e 1 nos perfumes de Lavanda e Silvestre, nos três buquês novos e no Minhocário. A lista soma ingredientes compartilhados. A opção de produzir ingredientes compostos calcula lotes adicionais de perfume, buquê e óleo e apresenta eventuais excedentes; quando o mesmo produto também é pedido diretamente, os dois usos dividem os mesmos lotes (Perfume 3 + Combo 5 = 1 lote de Perfume), e só o que sobra do consumo do Combo entra como venda. Pilão é contabilizado conforme a quantidade exibida nas receitas; não é presumido reutilizável. O tempo estimado soma o tempo de cada lote (30 segundos; Minhocário, 45 segundos), incluindo ingredientes compostos quando habilitados.
+Abra a aplicação pela porta 3000. Informe unidades desejadas: cada receita é arredondada para lotes completos, conforme o rendimento do livro: 5 unidades nas oito receitas originais, 50 no Fertilizante, 10 no Ramalhete Silvestre, 100 na Semente Melhorada, 2 nos Buquês de Rosas, de Lavanda e de Girassóis, 5 nos nove arranjos da Gazeta LI, 10 na Cesta de Pétalas e 1 nos perfumes de Lavanda e Silvestre e no Minhocário. A lista soma ingredientes compartilhados. A opção de produzir ingredientes compostos calcula lotes adicionais de perfume, buquê e óleo e apresenta eventuais excedentes; quando o mesmo produto também é pedido diretamente, os dois usos dividem os mesmos lotes (Perfume 3 + Combo 5 = 1 lote de Perfume), e só o que sobra do consumo do Combo entra como venda. Pilão é contabilizado conforme a quantidade exibida nas receitas; não é presumido reutilizável. O tempo estimado soma o tempo de cada lote (30 segundos; Minhocário, 45; os nove arranjos da Gazeta LI, 25; Cesta de Pétalas, 22), incluindo ingredientes compostos quando habilitados.
 
 Fontes externas são opcionais; há fontes locais de fallback.
 
@@ -53,23 +53,23 @@ O faturamento da produção aparece junto ao lucro bruto em cada produto e no qu
 
 A tela de desktop reúne produção, encomenda e resultado em três painéis. O seletor Mínimo / Mediano / Máximo muda as colunas de venda unitária, faturamento e lucro por produto; o resultado geral mantém os três cenários para comparação. Ingredientes e totais ficam visíveis sem abrir os detalhes. A memória, os lotes/tempo e as regras de cálculo abrem em janelas acessíveis por teclado (Escape fecha). Em telas estreitas, abas alternam os três painéis.
 
-Layout validado com as 16 receitas, sem rolagem da página em 1280×720, 1366×768, 1920×1080 e nas abas em 375×812: a lista de produtos rola dentro do próprio painel. Zoom, tamanhos menores e textos maiores podem exigir rolagem; o conteúdo permanece acessível. Não há bloqueio artificial de rolagem.
+Layout validado com 16 receitas (hoje são 26), sem rolagem da página em 1280×720, 1366×768, 1920×1080 e nas abas em 375×812: a lista de produtos rola dentro do próprio painel. Zoom, tamanhos menores e textos maiores podem exigir rolagem; o conteúdo permanece acessível. Não há bloqueio artificial de rolagem.
 
 
 ## Economia geral
 
 `/economia/` é uma consulta compacta, com filtros, ordenação e paginação que adapta o número de linhas à altura disponível. A tela principal reúne a tabela, contagens e ações; fontes, notas das sugestões, detalhes de cada item e calculadora de compras e vendas abrem em janelas. Os estudos de preços médios por setor foram removidos. O layout procura caber na altura da tela sem rolagem da página; em telas muito baixas ou com zoom, o conteúdo continua acessível.
 
-Por orientação do usuário, a consulta, a calculadora e o CSV ocultam **somente Fazenda Coleta e Fazenda Plantação**. As demais origens permanecem: Coleta, Lenhador, Mineração, Fazenda Venda e Gazeta Comercial. `buildEconomyCatalog` tem 502 referências, todas com cotação confirmada pela edição L (diretamente ou pela planilha do condado, confirmada ou atualizada pelas edições da Gazeta). A L não trouxe itens novos, então nenhum aparece com o selo “Novo”. Plantas de Fazenda Venda aparecem sem `(v)`. A exportação inclui todos os resultados dos filtros, não apenas a página atual.
+Por orientação do usuário, a consulta, a calculadora e o CSV ocultam **somente Fazenda Coleta e Fazenda Plantação**. As demais origens permanecem: Coleta, Lenhador, Mineração, Fazenda Venda e Gazeta Comercial. `buildEconomyCatalog` tem 513 referências, todas com cotação da Gazeta: Botânicos pela edição LI e o resto pela L (diretamente ou pela planilha do condado). Os 11 itens que a LI trouxe em Botânicos aparecem com o selo “Novo”. Plantas de Fazenda Venda aparecem sem `(v)`. A exportação inclui todos os resultados dos filtros, não apenas a página atual.
 
-Os dados completos são preservados em `buildPriceCatalog` (568 referências), `county-prices.js`, `gazette.js` e nos arquivos de origem em `data/`. A primeira planilha contém 134 linhas, consolidadas em 132 após remover duas repetições idênticas de Papoula-da-pradaria; o complemento de Coleta contém 16 linhas. Os cinco itens de Fazenda Coleta reenviados são idênticos aos da primeira fonte. Preços unitários e por lote foram conferidos em todas as linhas, sem dividir novamente os valores unitários. “Rosa (coleta)” preserva essa faixa e Humus é padronizado como Húmus. Minérios usam os nomes da nova fonte, com pesquisa pelos nomes anteriores.
+Os dados completos são preservados em `buildPriceCatalog` (579 referências), `county-prices.js`, `gazette.js` e nos arquivos de origem em `data/`. A primeira planilha contém 134 linhas, consolidadas em 132 após remover duas repetições idênticas de Papoula-da-pradaria; o complemento de Coleta contém 16 linhas. Os cinco itens de Fazenda Coleta reenviados são idênticos aos da primeira fonte. Preços unitários e por lote foram conferidos em todas as linhas, sem dividir novamente os valores unitários. “Rosa (coleta)” preserva essa faixa e Humus é padronizado como Húmus. Minérios usam os nomes da nova fonte, com pesquisa pelos nomes anteriores.
 
 Desde a edição XLII não há preços sugeridos: Mel e Tomilho têm cotação. O mecanismo continua disponível para um insumo futuro sem cotação (média simples dos pontos médios de itens correlatos, com notas item por item); sem sugestões, o botão de notas e o filtro de sugeridos ficam ocultos. A tabela também exibe os valores completos por padrão; desmarcar a opção reduz a exibição a duas casas, usando `< $0,01` para valores positivos que arredondariam para zero.
 
 Os custos do planejamento principal continuam usando **Fazenda Venda** para a compra das plantas, conforme escolha do usuário. Esterco usa Fazenda Coleta e Húmus usa Coleta; ocultar essas origens em Economia não altera os custos da produção. A memória de cálculo identifica a origem. Os oito preços de venda dos produtos prontos continuam sendo os da Gazeta. Todos os insumos das receitas têm cotação: Mel vem da Gazeta e Tomilho, de Coleta.
 
 
-A tabela compacta exibe valores por unidade na primeira linha e os preços mínimo/máximo do lote na segunda linha, junto da quantidade de unidades. Um lote é de 100 unidades. Quando a fonte informa o lote (Coleta, Plantação, Venda de Fazenda, Lenhador, Minérios), os valores vêm diretamente de `sourceMin`/`sourceMax`, inclusive os tamanhos impressos diferentes de 100 (Ouro: 10; Prata: 20). Quando a fonte informa só o preço por unidade, como nos itens da Gazeta, o lote é calculado: 100 × preço unitário (368 itens, sinalizados nos detalhes). Semente Melhorada e Semente Selecionada são as exceções da Gazeta: o usuário confirmou que os preços são do lote, de 100 e de 1.000 unidades. Assim todos os itens podem ser negociados por unidade ou por lote na calculadora; sugestões, se houver, não recebem lote.
+A tabela compacta exibe valores por unidade na primeira linha e os preços mínimo/máximo do lote na segunda linha, junto da quantidade de unidades. Um lote é de 100 unidades. Quando a fonte informa o lote (Coleta, Plantação, Venda de Fazenda, Lenhador, Minérios), os valores vêm diretamente de `sourceMin`/`sourceMax`, inclusive os tamanhos impressos diferentes de 100 (Ouro: 10; Prata: 20). Quando a fonte informa só o preço por unidade, como nos itens da Gazeta, o lote é calculado: 100 × preço unitário (410 itens, sinalizados nos detalhes). Semente Melhorada e Semente Selecionada são as exceções da Gazeta: o usuário confirmou que os preços são do lote, de 100 e de 1.000 unidades. Assim todos os itens podem ser negociados por unidade ou por lote na calculadora; sugestões, se houver, não recebem lote.
 
 
 A calculadora de compras e vendas substitui o simulador de um único produto. Permite adicionar vários itens, escolher unidade ou lote quando informado, ajustar quantidade e preço em cada linha, remover itens e limpar a lista. O total é a soma dos subtotais, com até cinco casas decimais por preço informado e soma inteira em escala decimal para evitar perda de precisão. A lista permanece ao fechar e reabrir a janela durante a sessão. Valores completos continuam ativados por padrão.
@@ -83,7 +83,28 @@ A calculadora tem o seletor de cenário **Mínimo / Mediano / Máximo** (Mediano
 O botão **+100** soma 100 à quantidade, no formulário e em cada linha, até o limite de 1.000.000. No formulário, enquanto o campo mostra o 1 inicial sem edição, o primeiro clique leva a 100, não a 101.
 
 
-## Gazeta Comercial, edição L (vigente)
+## Gazeta Comercial, edição LI (vigente em Botânicos)
+
+A edição LI (24 de dezembro de 1899) foi transcrita das telas enviadas em 24/12/2026, **só na seção Botânicos** (30 itens). `sectionEditions`, em `gazette.js`, diz que seção segue que edição.
+
+- **11 itens novos:** Arco de Flores ($18,00–$22,00), Cesta de Pétalas ($0,80–$1,20) e, a $4,50–$5,50, Buquê de Noiva, Campestre Amarelo e Azul, Margaridas Coral e Violeta e Rosas Amarelas, Damasco, Lilás e Vinho.
+- **Sem mudança:** os outros 19 itens da seção.
+- **O que falta transcrever:** a barra lateral da LI soma 621 cartões, contra 569 da L. Fora Botânicos, são 41 a mais: Joalherias (seção nova, 11), Armarias (+10), Salões (+6), Ateliês (+4), Fazendas (+3), Tipografias (+2), Armazém (+2), Estábulos (+1), Fábricas (+1) e Minérios (+1). Até a transcrição, essas seções seguem a L, e os preços de Tecido, Polpas e Embalagem de Papel usados nas receitas novas também.
+
+**Receitas novas (livro da Botica).** Dez entram no Planejamento. A do Arco de Flores não foi enviada: o livro mostra que rende 1 e leva 6 ingredientes. Ele tem preço na Economia, no PDV e na Troca, e fica em `productsWithoutRecipe`, em `data.js`.
+
+| Lote | Custo mediano | Lucro bruto (pior caso / mediano / melhor caso) |
+|---|---|---|
+| Rosas Vinho ou Damasco (5) | $3,540 | $18,445 / $21,460 / $24,475 |
+| Rosas Amarelas ou Lilás (5) | $3,637 | $18,369 / $21,363 / $24,357 |
+| Margaridas Coral ou Violeta (5) | $3,321 | $18,682 / $21,679 / $24,676 |
+| Campestre Azul ou Amarelo (5) | $3,418 | $18,606 / $21,582 / $24,558 |
+| Buquê de Noiva (5) | $3,906 | $18,027 / $21,094 / $24,161 |
+| Cesta de Pétalas (10) | $2,205 | $5,585 / $7,795 / $10,005 |
+
+**Correção de rendimento.** Os Buquês de Rosas, de Lavanda e de Girassóis rendem 2 por lote, não 1. O livro mostra “rende ×2” em Lavanda e Girassóis; em Rosas, o número vem dos crafts registrados no baú (120 rosas renderam 8 buquês). O lucro mediano do lote passa de $0,031 para $0,431.
+
+## Gazeta Comercial, edição L (vigente nas demais seções)
 
 A edição L (20 de dezembro de 1899) foi transcrita das telas enviadas em 20/12/2026, páginas 1–31 (a página 32 está em branco). É a tabela oficial completa. A barra lateral soma 569 cartões, como na XLIX, e cada seção bate com o código.
 

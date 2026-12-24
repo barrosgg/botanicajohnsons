@@ -1,5 +1,5 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const {calculate,recipes}=require('./app.js');
-test('sixteen unique recipes and empty selection',()=>{assert.equal(recipes.length,16);assert.equal(new Set(recipes.map(r=>r.id)).size,16);assert.deepEqual(calculate({}).totals,{});});
+test('twenty-six unique recipes and empty selection',()=>{assert.equal(recipes.length,26);assert.equal(new Set(recipes.map(r=>r.id)).size,26);assert.deepEqual(calculate({}).totals,{});});
 test('rounds perfume to full batches',()=>{const r=calculate({perfume:6});assert.equal(r.units,10);assert.equal(r.totals.Rosa,10);assert.equal(r.totals['Frasco Vazio'],4);});
 test('fertilizer yields fifty units',()=>{const r=calculate({fertilizante:51});assert.equal(r.units,100);assert.equal(r.totals['Húmus'],30);assert.equal(r.totals['Saca Vazia'],2);});
 test('shared ingredients aggregate',()=>{const r=calculate({perfume:5,buque:5,oleo:5});assert.equal(r.totals.Rosa,15);assert.equal(r.totals.Girassol,20);assert.equal(r.totals['Frasco Vazio'],7);});
@@ -75,10 +75,10 @@ test('fertilizer and incense use new official costs without per-unit rounding',(
  assert.deepEqual(incense,{min:0.2205,median:0.2595,max:0.2985,priced:4,missing:[]});
 });
 
-test('Botica recipes yield one unit per batch with their book ingredients and time',()=>{
+test('Botica recipes follow the book: two bouquets per batch, one Perfume de Lavanda or Minhocário',()=>{
  const r=calculate({perfumeLavanda:2,buqueRosas:1,buqueLavanda:1,buqueGirassois:1,minhocario:3});
  assert.deepEqual(r.totals,{'Lavanda':50,'Garrafa de Álcool':2,'Frasco Vazio':2,'Cera de Abelha':2,'Rosa':30,'Linha de Algodão':9,'Girassol':30,'Madeira Beneficiada':12,'Fibra Vegetal':12,'Pregos':9});
- assert.equal(r.units,8);assert.equal(r.batches,8);
+ assert.equal(r.units,11);assert.equal(r.batches,8);
  // Five 30-second batches plus three 45-second Minhocário batches.
  assert.equal(r.seconds,5*30+3*45);
  assert.equal(calculate({perfume:5,fertilizante:1}).seconds,60);
@@ -88,9 +88,9 @@ test('Botica recipes are fully priced from the Gazeta and origin tables',()=>{
  // 4 × Madeira Beneficiada (15–18) + 4 × Fibra Vegetal (0.24–0.28) + 3 × Pregos (3–5), in cents.
  assert.deepEqual([cost.min,cost.max,cost.missing],[0.6996,0.8812,[]]);
  const profit=estimateProfit(calculate({buqueLavanda:1}));
- // Sale 34–46; cost 30 × Lavanda (Fazenda Venda 0.67–0.79) + 3 × Linha de Algodão (4–6) = 32.1–41.7.
- assert.deepEqual([profit.revenue.min,profit.revenue.max],[0.34,0.46]);
- assert.ok(Math.abs(profit.profit.min-(0.34-0.417))<1e-10);
+ // Sale 2 × 34–46; cost 30 × Lavanda (Fazenda Venda 0.67–0.79) + 3 × Linha de Algodão (4–6) = 32.1–41.7.
+ assert.deepEqual([profit.revenue.min,profit.revenue.max],[0.68,0.92]);
+ assert.ok(Math.abs(profit.profit.min-(0.68-0.417))<1e-10);
  assert.deepEqual(profit.missing,[]);
 });
 test('Perfume Silvestre and Ramalhete Silvestre follow the book',()=>{
@@ -131,10 +131,10 @@ test('profits subtract exact amounts and half cents round up when formatted',()=
  const {formatCost}=require('./app.js');
  assert.equal(formatCost(-0.005),'-$0,01');
  assert.equal(formatCost(1.665),'$1,67');
- // Median: 5 × (40 − 36.9) = 15.5 cents, exact, and charged half up.
- const median=estimateProfit(calculate({buqueLavanda:5})).profit.median;
- assert.equal(median,0.155);
- assert.equal(formatCost(median),'$0,16');
+ // Median: 15 × (45.5 − 29.8) = 235.5 cents, exact, and charged half up.
+ const median=estimateProfit(calculate({perfumeLavanda:15})).profit.median;
+ assert.equal(median,2.355);
+ assert.equal(formatCost(median),'$2,36');
 });
 test('profit matrix crosses every sale scenario with every cost scenario',()=>{
  const r=calculate({combo:1});
@@ -155,4 +155,34 @@ test('Combo Botânicos sells at the house price of $0,20 in every scenario',()=>
  // 500 Combos = 100 batches: $100,00 of sales in every scenario.
  const r=estimateProfit(calculate({combo:500}));
  assert.deepEqual([r.revenue.min,r.revenue.median,r.revenue.max],[100,100,100]);
+});
+
+test('the arrangements of Gazeta LI follow the book cards',()=>{
+ const {salePrices}=require('./app.js');
+ const base={'Embalagem de Papel':10,'Tecido':8,'Linha de Algodão':5};
+ const cards={
+  rosasVinho:{'Rosa':150,'Gaulteria':100,'Polpa de Cereja':3,...base}, rosasDamasco:{'Rosa':150,'Agarita':100,'Polpa de Pêssego':3,...base},
+  rosasAmarelas:{'Rosa':150,'Agarita':100,'Girassol':40,...base}, rosasLilas:{'Rosa':150,'Gaulteria':100,'Lavanda':40,...base},
+  margaridasCoral:{'Tanaceto':120,'Agarita':100,'Polpa de Morango':3,...base}, margaridasVioleta:{'Tanaceto':120,'Gaulteria':100,'Polpa de Amora':3,...base},
+  campestreAzul:{'Milefólio':100,'Lavanda':60,'Gaulteria':100,...base}, campestreAmarelo:{'Milefólio':100,'Girassol':60,'Agarita':100,...base},
+  buqueNoiva:{'Rosa':150,'Gaulteria':60,'Agarita':60,...base,'Tecido':12,'Perfume':1}};
+ for(const [id,expected] of Object.entries(cards)){
+  const r=calculate({[id]:5});
+  assert.deepEqual(r.totals,expected,id);assert.deepEqual([r.units,r.batches,r.seconds],[5,1,25],id);
+  assert.deepEqual(salePrices[id],[450,550],id);assert.deepEqual(estimateProfit(r).missing,[],id);
+ }
+ const basket=calculate({cestaPetalas:11});
+ assert.deepEqual([basket.units,basket.batches,basket.seconds],[20,2,44]);
+ assert.deepEqual(basket.totals,{'Rosa':400,'Papoula-da-pradaria':100,'Fibra Vegetal':100,'Linha de Algodão':10});
+});
+test('Rosas Vinho and Buquê de Noiva cost what a hand calculation gives',()=>{
+ // 250 plants at 0.67–0.79 + 3 Polpa at 5–8 + 10 Embalagem at 6–9 + 8 Tecido at 5–8 + 5 Linha at 4–6, in cents:
+ // 167.5 + 15 + 60 + 40 + 20 = 302.5 and 197.5 + 24 + 90 + 64 + 30 = 405.5; sale 5 × 450–550.
+ const p=estimateProfit(calculate({rosasVinho:5}));
+ assert.deepEqual([p.revenue.min,p.revenue.max],[22.5,27.5]);
+ assert.deepEqual([p.profit.min,p.profit.max],[18.445,24.475]);
+ // The bride's Perfume is bought by default and produced when compound ingredients are expanded.
+ const expanded=calculate({buqueNoiva:5},true);
+ assert.equal(expanded.totals.Perfume,undefined);
+ assert.equal(expanded.totals.Rosa,155);assert.equal(expanded.batches,2);assert.equal(expanded.units,5);
 });

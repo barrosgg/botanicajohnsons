@@ -631,7 +631,7 @@ footer {
   height:12px}
 }
 
-/* With sixteen recipes the product list scrolls inside its panel, keeping the page on one screen. */
+/* The recipe list scrolls inside its panel, keeping the page on one screen. */
 #products {
   overflow-y:auto;
   max-height:max(220px,calc(100dvh - 332px))}

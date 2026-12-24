@@ -27,7 +27,7 @@ function buildPriceCatalog(data = catalogData) {
     const quote = registered.get(name);
     const price = quote ? [quote.min, quote.max] : ingredientPrices[name] || (product && salePrices[product.id]);
     const usedIn = recipes.filter(r => Object.hasOwn(r.ingredients, name)).map(r => r.name);
-    if (price) return {...quote, name, category: product ? 'Produto' : Object.hasOwn(ingredientPrices, name) || (quote && quote.origin !== 'Gazeta Comercial') ? 'Insumo' : 'Mercadoria', section: quote?.section || 'Insumos do planejamento', source: quote?.source || 'Gazeta Comercial', origin: quote?.origin || 'Gazeta Comercial', lotSize: quote?.lotSize || 1, status: 'listed', min:price[0], median:rangeMidpoint(price[0],price[1]), max:price[1], usedIn};
+    if (price) return {...quote, name, category: product || (data.productsWithoutRecipe || []).includes(name) ? 'Produto' : Object.hasOwn(ingredientPrices, name) || (quote && quote.origin !== 'Gazeta Comercial') ? 'Insumo' : 'Mercadoria', section: quote?.section || 'Insumos do planejamento', source: quote?.source || 'Gazeta Comercial', origin: quote?.origin || 'Gazeta Comercial', lotSize: quote?.lotSize || 1, status: 'listed', min:price[0], median:rangeMidpoint(price[0],price[1]), max:price[1], usedIn};
     if (!comparableNames[name]) throw new Error(`Sem referência para ${name}`);
     const references = comparableNames[name].map(refName => {
       const ref = registered.get(refName);
