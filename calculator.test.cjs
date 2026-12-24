@@ -100,7 +100,7 @@ test('Perfume Silvestre and Ramalhete Silvestre follow the book',()=>{
  assert.deepEqual([s.units,s.batches,s.seconds],[6,2,44]);
  assert.deepEqual(s.totals,{'Papoula-da-pradaria':20,'Milefólio':20,'Garrafa de Álcool':4,'Frasco Vazio':4,'Cera de Abelha':4});
  const r=calculate({ramalhete:11});
- assert.deepEqual([r.units,r.batches,r.seconds],[20,2,60]);
+ assert.deepEqual([r.units,r.batches,r.seconds],[20,2,50]);
  assert.deepEqual(r.totals,{'Rosa':2,'Girassol':2,'Fibra Vegetal':2});
  assert.deepEqual(estimateProfit(calculate({perfumeSilvestre:1})).missing,[]);
 });

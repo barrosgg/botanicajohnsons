@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Botânica Johnsons · Planejamento</title><link rel="stylesheet" href="style.css?v=li5"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Botânica Johnsons · Planejamento</title><link rel="stylesheet" href="style.css?v=li6"></head>
 <body>
 <header><a class="brand" href="./">BOTÂNICA <strong>JOHNSONS</strong><span>Planejamento de produção</span></a><fieldset class="scenario"><legend>Cenário</legend><label><input type="radio" name="scenario" value="min"><span>Mínimo</span></label><label><input type="radio" name="scenario" value="median" checked><span>Mediano</span></label><label><input type="radio" name="scenario" value="max"><span>Máximo</span></label></fieldset><div class="header-actions"><a class="page-link" href="economia/">Economia ↗</a><a class="page-link" href="pdv/">PDV ↗</a><a class="page-link" href="troca/">Troca ↗</a><span id="save-status"></span><button id="clear" class="text-button" aria-label="Limpar produção">Limpar<span class="wide-only"> produção</span></button></div></header>
 <main>
@@ -14,9 +14,9 @@
 <footer><span>BOTÂNICA JOHNSONS S/A</span><span>Planeje. Encomende. Produza.</span></footer>
 </main>
 <dialog id="memory-dialog"><div class="dialog-heading"><h2>Memória de cálculo</h2><button type="button" data-close aria-label="Fechar memória de cálculo">Fechar ×</button></div><p>Preço unitário × quantidade = subtotal. Med = ponto médio da faixa. Totais arredondados após a soma.</p><div id="cost-memory"><div id="cost-memory-rows"></div><p id="cost-memory-total"></p></div></dialog>
-<dialog id="plan-dialog"><div class="dialog-heading"><h2>Lotes e tempo de produção</h2><button type="button" data-close>Fechar ×</button></div><div id="details"></div><p>Tempo de cada receita por lote, conforme o livro da Botica: 22 segundos nos perfumes, no Óleo de Girassol, nas três Ervas e na Cesta de Pétalas; 25 no Fertilizante, no Combo, nos buquês e nos arranjos; 38 no Minhocário; 43 no Arco de Flores. Ramalhete Silvestre e Semente Melhorada ainda usam 30, à espera da página do livro. Inclui os ingredientes compostos produzidos.</p></dialog>
+<dialog id="plan-dialog"><div class="dialog-heading"><h2>Lotes e tempo de produção</h2><button type="button" data-close>Fechar ×</button></div><div id="details"></div><p>Tempo de cada receita por lote, conforme o livro da Botica: 22 segundos nos perfumes, no Óleo de Girassol, nas três Ervas e na Cesta de Pétalas; 25 no Fertilizante, no Combo, no Ramalhete Silvestre, nos buquês e nos arranjos; 38 no Minhocário; 43 no Arco de Flores. Semente Melhorada ainda usa 30, à espera da página do livro. Inclui os ingredientes compostos produzidos.</p></dialog>
 <dialog id="help-dialog"><div class="dialog-heading"><h2>Como calculamos</h2><button type="button" data-close>Fechar ×</button></div><p>Preços unitários da Gazeta Comercial, edição LI (24 de dezembro de 1899), que também atualiza a planilha do condado. As plantas usam Fazenda Venda (compra dos insumos); Esterco usa Fazenda Coleta e Húmus usa Coleta. O mediano estimado é o ponto médio entre mínimo e máximo. O Combo Botânicos é vendido sempre a $0,20, o preço da Botânica, em todos os cenários. Desde a Gazeta XLII, Mel e Tomilho têm cotação: Mel pela Gazeta e Tomilho por Coleta.</p><p>O faturamento considera a venda de todas as unidades produzidas, inclusive excedentes. Ingredientes compostos consumidos na produção não geram receita.</p><p>Lucro bruto = faturamento menos ingredientes. Cenário mínimo: venda mínima − custo máximo. Mediano: venda mediana − custo mediano. Máximo: venda máxima − custo mínimo. Outras despesas não estão incluídas.</p><p>Quando faltam preços, o custo é parcial e o lucro fica superestimado. Marcar ingredientes como separados não desconta seu custo.</p><p>Os valores por produto simulam cada receita isoladamente. O resultado geral agrupa ingredientes compostos, podendo economizar lotes em relação à soma individual.</p></dialog>
-<script src="county-prices.js?v=li5"></script>
-<script src="data.js?v=li5"></script>
-<script src="app.js?v=li5"></script>
+<script src="county-prices.js?v=li6"></script>
+<script src="data.js?v=li6"></script>
+<script src="app.js?v=li6"></script>
 </body></html>
