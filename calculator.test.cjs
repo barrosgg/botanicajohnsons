@@ -1,5 +1,5 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const {calculate,recipes}=require('./app.js');
-test('twenty-six unique recipes and empty selection',()=>{assert.equal(recipes.length,26);assert.equal(new Set(recipes.map(r=>r.id)).size,26);assert.deepEqual(calculate({}).totals,{});});
+test('twenty-seven unique recipes and empty selection',()=>{assert.equal(recipes.length,27);assert.equal(new Set(recipes.map(r=>r.id)).size,27);assert.deepEqual(calculate({}).totals,{});});
 test('rounds perfume to full batches',()=>{const r=calculate({perfume:8});assert.equal(r.units,14);assert.equal(r.totals.Rosa,10);assert.equal(r.totals['Frasco Vazio'],4);});
 test('fertilizer yields fifty units',()=>{const r=calculate({fertilizante:51});assert.equal(r.units,100);assert.equal(r.totals['Húmus'],30);assert.equal(r.totals['Saca Vazia'],2);});
 test('shared ingredients aggregate',()=>{const r=calculate({perfume:5,buque:5,oleo:5});assert.equal(r.totals.Rosa,15);assert.equal(r.totals.Girassol,20);assert.equal(r.totals['Frasco Vazio'],7);});
@@ -81,8 +81,8 @@ test('Botica recipes follow the book: two bouquets per batch, three Perfume de L
  const r=calculate({perfumeLavanda:2,buqueRosas:1,buqueLavanda:1,buqueGirassois:1,minhocario:3});
  assert.deepEqual(r.totals,{'Lavanda':50,'Garrafa de Álcool':2,'Frasco Vazio':2,'Cera de Abelha':2,'Rosa':30,'Linha de Algodão':9,'Girassol':30,'Madeira Beneficiada':12,'Fibra Vegetal':12,'Pregos':9});
  assert.equal(r.units,12);assert.equal(r.batches,7);
- // Perfume 22 s, Rosas and Lavanda 25 s, Girassóis still at the default 30 s, plus three 45-second Minhocário batches.
- assert.equal(r.seconds,22+2*25+30+3*45);
+ // Perfume 22 s, the three bouquets 25 s each, plus three 38-second Minhocário batches.
+ assert.equal(r.seconds,22+3*25+3*38);
  assert.equal(calculate({perfume:5,fertilizante:1}).seconds,22+25);
 });
 test('Botica recipes are fully priced from the Gazeta and origin tables',()=>{
@@ -178,6 +178,16 @@ test('the arrangements of Gazeta LI follow the book cards',()=>{
  const basket=calculate({cestaPetalas:11});
  assert.deepEqual([basket.units,basket.batches,basket.seconds],[20,2,44]);
  assert.deepEqual(basket.totals,{'Rosa':400,'Papoula-da-pradaria':100,'Fibra Vegetal':100,'Linha de Algodão':10});
+});
+test('Arco de Flores follows the book card',()=>{
+ const r=calculate({arcoFlores:2});
+ assert.deepEqual(r.totals,{'Madeira Beneficiada':16,'Rosa':500,'Gaulteria':200,'Agarita':200,'Tecido':24,'Pregos':20});
+ assert.deepEqual([r.units,r.batches,r.seconds],[2,2,86]);
+ // One arch, in cents: 8 Madeira at 15–18 + 450 plants at 0.67–0.79 + 12 Tecido at 5–8 + 10 Pregos at 3–5:
+ // 120 + 301.5 + 60 + 30 = 511.5 and 144 + 355.5 + 96 + 50 = 645.5; sale 1800–2200.
+ const p=estimateProfit(calculate({arcoFlores:1}));
+ assert.deepEqual([p.profit.min,p.profit.median,p.profit.max],[11.545,14.215,16.885]);
+ assert.deepEqual(p.missing,[]);
 });
 test('Rosas Vinho and Buquê de Noiva cost what a hand calculation gives',()=>{
  // 250 plants at 0.67–0.79 + 3 Polpa at 5–8 + 10 Embalagem at 6–9 + 8 Tecido at 5–8 + 5 Linha at 4–6, in cents:

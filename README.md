@@ -1,6 +1,6 @@
 # Botânica Johnsons
 
-Calculadora web de produção com 26 receitas do livro da Botica. Sem dependências de instalação.
+Calculadora web de produção com 27 receitas do livro da Botica. Sem dependências de instalação.
 
 ## Executar
 
@@ -10,7 +10,7 @@ Na raiz do repositório:
 python3 -m http.server 3000 --bind 0.0.0.0
 ```
 
-Abra a aplicação pela porta 3000. Informe unidades desejadas: cada receita é arredondada para lotes completos, conforme o rendimento mostrado no livro da Botica: 7 unidades em Perfume, Buquê de Flores e Ervas Aromáticas, 6 no Óleo de Girassol, 8 no Combo Botânicos e nas Ervas para Defumação, 9 nas Ervas Medicinais, 50 no Fertilizante, 10 no Ramalhete Silvestre, 100 na Semente Melhorada, 2 nos Buquês de Rosas, de Lavanda e de Girassóis, 5 nos nove arranjos da Gazeta LI, 10 na Cesta de Pétalas, 3 nos perfumes de Lavanda e Silvestre e 1 no Minhocário. A lista soma ingredientes compartilhados. A opção de produzir ingredientes compostos calcula lotes adicionais de perfume, buquê e óleo e apresenta eventuais excedentes; quando o mesmo produto também é pedido diretamente, os dois usos dividem os mesmos lotes (Perfume 3 + Combo 5 = 1 lote de Perfume), e só o que sobra do consumo do Combo entra como venda. Pilão é contabilizado conforme a quantidade exibida nas receitas; não é presumido reutilizável. O tempo estimado soma o tempo de cada lote (pelo livro: 22 segundos nos perfumes, no Óleo, nas três Ervas e na Cesta de Pétalas; 25 no Fertilizante, no Combo, nos Buquês de Flores, de Rosas e de Lavanda e nos nove arranjos da Gazeta LI; 45 no Minhocário; 30, valor antigo, no Buquê de Girassóis, no Ramalhete Silvestre e na Semente Melhorada, até a página do livro ser vista), incluindo ingredientes compostos quando habilitados.
+Abra a aplicação pela porta 3000. Informe unidades desejadas: cada receita é arredondada para lotes completos, conforme o rendimento mostrado no livro da Botica: 7 unidades em Perfume, Buquê de Flores e Ervas Aromáticas, 6 no Óleo de Girassol, 8 no Combo Botânicos e nas Ervas para Defumação, 9 nas Ervas Medicinais, 50 no Fertilizante, 10 no Ramalhete Silvestre, 100 na Semente Melhorada, 2 nos Buquês de Rosas, de Lavanda e de Girassóis, 5 nos nove arranjos da Gazeta LI, 10 na Cesta de Pétalas, 3 nos perfumes de Lavanda e Silvestre e 1 no Minhocário e no Arco de Flores. A lista soma ingredientes compartilhados. A opção de produzir ingredientes compostos calcula lotes adicionais de perfume, buquê e óleo e apresenta eventuais excedentes; quando o mesmo produto também é pedido diretamente, os dois usos dividem os mesmos lotes (Perfume 3 + Combo 5 = 1 lote de Perfume), e só o que sobra do consumo do Combo entra como venda. Pilão é contabilizado conforme a quantidade exibida nas receitas; não é presumido reutilizável. O tempo estimado soma o tempo de cada lote (pelo livro: 22 segundos nos perfumes, no Óleo, nas três Ervas e na Cesta de Pétalas; 25 no Fertilizante, no Combo, nos quatro buquês e nos nove arranjos da Gazeta LI; 38 no Minhocário; 43 no Arco de Flores; 30, valor antigo, no Ramalhete Silvestre e na Semente Melhorada, até a página do livro ser vista), incluindo ingredientes compostos quando habilitados.
 
 Fontes externas são opcionais; há fontes locais de fallback.
 
@@ -91,7 +91,7 @@ A edição LI (24 de dezembro de 1899) foi transcrita das telas enviadas em 24/1
 - **Sem mudança:** os outros 19 itens da seção.
 - **O que falta transcrever:** a barra lateral da LI soma 621 cartões, contra 569 da L. Fora Botânicos, são 41 a mais: Joalherias (seção nova, 11), Armarias (+10), Salões (+6), Ateliês (+4), Fazendas (+3), Tipografias (+2), Armazém (+2), Estábulos (+1), Fábricas (+1) e Minérios (+1). Até a transcrição, essas seções seguem a L, e os preços de Tecido, Polpas e Embalagem de Papel usados nas receitas novas também.
 
-**Receitas novas (livro da Botica).** Dez entram no Planejamento. A do Arco de Flores não foi enviada: o livro mostra que rende 1 e leva 6 ingredientes. Ele tem preço na Economia, no PDV e na Troca, e fica em `productsWithoutRecipe`, em `data.js`.
+**Receitas novas (livro da Botica).** As onze entram no Planejamento. O Arco de Flores rende 1 e leva 8 Madeiras Beneficiadas, 250 Rosas, 100 Gaulterias, 100 Agaritas, 12 Tecidos e 10 Pregos.
 
 | Lote | Custo mediano | Lucro bruto (pior caso / mediano / melhor caso) |
 |---|---|---|
@@ -101,6 +101,7 @@ A edição LI (24 de dezembro de 1899) foi transcrita das telas enviadas em 24/1
 | Campestre Azul ou Amarelo (5) | $3,418 | $18,606 / $21,582 / $24,558 |
 | Buquê de Noiva (5) | $3,906 | $18,027 / $21,094 / $24,161 |
 | Cesta de Pétalas (10) | $2,205 | $5,585 / $7,795 / $10,005 |
+| Arco de Flores (1) | $5,785 | $11,545 / $14,215 / $16,885 |
 
 **Correção de rendimento.** Os Buquês de Rosas, de Lavanda e de Girassóis rendem 2 por lote, não 1. O livro mostra “rende ×2” em Lavanda e Girassóis; em Rosas, o número vem dos crafts registrados no baú (120 rosas renderam 8 buquês). O lucro mediano do lote passa de $0,031 para $0,431.
 
@@ -123,7 +124,7 @@ A edição LI (24 de dezembro de 1899) foi transcrita das telas enviadas em 24/1
 
 **Perfumes Silvestre e de Lavanda (24/12/2026).** Pelo livro, os dois rendem 3 por lote, não 1, e levam o dobro dos ingredientes anotados antes. O lucro bruto do lote é de $0,522 (pior caso), $0,769 (mediano) e $1,016 (melhor caso), igual nos dois.
 
-**Tempo por lote (24/12/2026).** O livro mostra 22 ou 25 segundos nas receitas que usavam 30. Doze foram corrigidas; faltam ver as páginas do Buquê de Girassóis, do Ramalhete Silvestre e da Semente Melhorada.
+**Tempo por lote (24/12/2026).** O livro mostra 22 ou 25 segundos nas receitas que usavam 30, e 38 no Minhocário, que usava 45. Catorze foram corrigidas; falta ver as páginas do Ramalhete Silvestre e da Semente Melhorada.
 
 ## Gazeta Comercial, edição L (vigente nas demais seções)
 
@@ -311,8 +312,8 @@ Além das oito receitas originais, conferidas com o livro, entram oito receitas:
 | Perfume de Lavanda | 3 | 22 s | Lavanda 20, Garrafa de Álcool 2, Frasco Vazio 2, Cera de Abelha 2 |
 | Buquê de Rosas | 2 | 25 s | Rosa 30, Linha de Algodão 3 |
 | Buquê de Lavanda | 2 | 25 s | Lavanda 30, Linha de Algodão 3 |
-| Buquê de Girassóis | 2 | 30 s (a conferir) | Girassol 30, Linha de Algodão 3 |
-| Minhocário | 1 | 45 s | Madeira Beneficiada 4, Fibra Vegetal 4, Pregos 3 |
+| Buquê de Girassóis | 2 | 25 s | Girassol 30, Linha de Algodão 3 |
+| Minhocário | 1 | 38 s | Madeira Beneficiada 4, Fibra Vegetal 4, Pregos 3 |
 | Ramalhete Silvestre | 10 | 30 s (a conferir) | Rosa 1, Girassol 1, Fibra Vegetal 1 |
 | Semente Melhorada | 100 | 30 s (a conferir) | Semente Selecionada 100, Embalagem de Papel 2, Húmus 10 |
 

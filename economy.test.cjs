@@ -242,7 +242,7 @@ test('edition LI adds eleven Botânicos and keeps the other nineteen ranges', ()
     'Perfume Silvestre':[40, 51], 'Perfume de Lavanda':[40, 51], 'Rainha Mansa':[2, 3], 'Rainha Selvagem':[4, 6], 'Ramalhete Silvestre':[1, 2], 'Óleo de Girassol':[11, 17],
     'Semente Melhorada':[0.4, 0.6], 'Semente Selecionada':[0.1, 0.1]};
   for (const [name, [min, max]] of Object.entries(kept)) assert.deepEqual([item(name).min, item(name).max], [min, max], name);
-  // Arco de Flores has a price but no transcribed recipe: sold in the PDV, absent from the Planejamento.
-  assert.deepEqual(require('./data.js').productsWithoutRecipe, ['Arco de Flores']);
-  assert.equal(recipes.some(recipe => recipe.name === 'Arco de Flores'), false);
+  // Every Botânicos product of the LI has a recipe since Arco de Flores was transcribed.
+  assert.deepEqual(require('./data.js').productsWithoutRecipe, []);
+  assert.equal(recipes.some(recipe => recipe.name === 'Arco de Flores'), true);
 });
