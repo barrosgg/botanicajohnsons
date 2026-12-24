@@ -3,8 +3,7 @@ const county = typeof module !== 'undefined' ? require('./county-prices.js') : C
 const recipes = [
  // Yields of Perfume, Óleo, Combo, the three Ervas and Buquê de Flores were measured on the shop's own chest log
  // (26 November to 23 December 2026) and confirmed by the in-game book on 24 December; they used to be 5.
- // `time` is the book's seconds per batch. Only Semente Melhorada still uses the old default of 30,
- // because its page of the book has not been seen yet.
+ // `time` is the book's seconds per batch; every recipe was checked against its page of the book.
  {id:'perfume',name:'Perfume',yield:7,time:22,ingredients:{'Rosa':5,'Garrafa de Álcool':2,'Frasco Vazio':2,'Cera de Abelha':2,'Girassol':5}},
  {id:'oleo',name:'Óleo de Girassol',yield:6,time:22,ingredients:{'Mel':5,'Frasco Vazio':5,'Girassol':5}},
  {id:'fertilizante',name:'Fertilizante',yield:50,time:25,ingredients:{'Húmus':15,'Esterco':15,'Saca Vazia':1}},
@@ -25,7 +24,7 @@ const recipes = [
  {id:'minhocario',name:'Minhocário',yield:1,time:38,ingredients:{'Madeira Beneficiada':4,'Fibra Vegetal':4,'Pregos':3}},
  {id:'ramalhete',name:'Ramalhete Silvestre',yield:10,time:25,ingredients:{'Rosa':1,'Girassol':1,'Fibra Vegetal':1}},
  // Every improved seed variety (de Milho, de Cana, de Pimenta...) shares this recipe.
- {id:'sementeMelhorada',name:'Semente Melhorada',yield:100,ingredients:{'Semente Selecionada':100,'Embalagem de Papel':2,'Húmus':10}},
+ {id:'sementeMelhorada',name:'Semente Melhorada',yield:100,time:25,ingredients:{'Semente Selecionada':100,'Embalagem de Papel':2,'Húmus':10}},
  // Arrangements that came with Gazeta LI (24 December 1899), from the in-game book.
  {id:'rosasVinho',name:'Rosas Vinho',yield:5,time:25,ingredients:{'Rosa':150,'Gaulteria':100,'Polpa de Cereja':3,'Embalagem de Papel':10,'Tecido':8,'Linha de Algodão':5}},
  {id:'rosasDamasco',name:'Rosas Damasco',yield:5,time:25,ingredients:{'Rosa':150,'Agarita':100,'Polpa de Pêssego':3,'Embalagem de Papel':10,'Tecido':8,'Linha de Algodão':5}},
@@ -38,7 +37,7 @@ const recipes = [
  {id:'buqueNoiva',name:'Buquê de Noiva',yield:5,time:25,ingredients:{'Rosa':150,'Gaulteria':60,'Agarita':60,'Embalagem de Papel':10,'Tecido':12,'Linha de Algodão':5,'Perfume':1}},
  {id:'cestaPetalas',name:'Cesta de Pétalas',yield:10,time:22,ingredients:{'Rosa':200,'Papoula-da-pradaria':50,'Fibra Vegetal':50,'Linha de Algodão':5}},
  {id:'arcoFlores',name:'Arco de Flores',yield:1,time:43,ingredients:{'Madeira Beneficiada':8,'Rosa':250,'Gaulteria':100,'Agarita':100,'Tecido':12,'Pregos':10}}
-].map(recipe => ({time:30, ...recipe}));
+];
 // Botica products quoted by the Gazeta whose recipe has not been transcribed yet: the shop sells them,
 // but the Planejamento cannot plan them. Empty since Arco de Flores was transcribed (24 December 2026).
 const productsWithoutRecipe = [];

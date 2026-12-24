@@ -10,7 +10,7 @@ Na raiz do repositório:
 python3 -m http.server 3000 --bind 0.0.0.0
 ```
 
-Abra a aplicação pela porta 3000. Informe unidades desejadas: cada receita é arredondada para lotes completos, conforme o rendimento mostrado no livro da Botica: 7 unidades em Perfume, Buquê de Flores e Ervas Aromáticas, 6 no Óleo de Girassol, 8 no Combo Botânicos e nas Ervas para Defumação, 9 nas Ervas Medicinais, 50 no Fertilizante, 10 no Ramalhete Silvestre, 100 na Semente Melhorada, 2 nos Buquês de Rosas, de Lavanda e de Girassóis, 5 nos nove arranjos da Gazeta LI, 10 na Cesta de Pétalas, 3 nos perfumes de Lavanda e Silvestre e 1 no Minhocário e no Arco de Flores. A lista soma ingredientes compartilhados. A opção de produzir ingredientes compostos calcula lotes adicionais de perfume, buquê e óleo e apresenta eventuais excedentes; quando o mesmo produto também é pedido diretamente, os dois usos dividem os mesmos lotes (Perfume 3 + Combo 5 = 1 lote de Perfume), e só o que sobra do consumo do Combo entra como venda. Pilão é contabilizado conforme a quantidade exibida nas receitas; não é presumido reutilizável. O tempo estimado soma o tempo de cada lote (pelo livro: 22 segundos nos perfumes, no Óleo, nas três Ervas e na Cesta de Pétalas; 25 no Fertilizante, no Combo, no Ramalhete Silvestre, nos quatro buquês e nos nove arranjos da Gazeta LI; 38 no Minhocário; 43 no Arco de Flores; 30, valor antigo, na Semente Melhorada, até a página do livro ser vista), incluindo ingredientes compostos quando habilitados.
+Abra a aplicação pela porta 3000. Informe unidades desejadas: cada receita é arredondada para lotes completos, conforme o rendimento mostrado no livro da Botica: 7 unidades em Perfume, Buquê de Flores e Ervas Aromáticas, 6 no Óleo de Girassol, 8 no Combo Botânicos e nas Ervas para Defumação, 9 nas Ervas Medicinais, 50 no Fertilizante, 10 no Ramalhete Silvestre, 100 na Semente Melhorada, 2 nos Buquês de Rosas, de Lavanda e de Girassóis, 5 nos nove arranjos da Gazeta LI, 10 na Cesta de Pétalas, 3 nos perfumes de Lavanda e Silvestre e 1 no Minhocário e no Arco de Flores. A lista soma ingredientes compartilhados. A opção de produzir ingredientes compostos calcula lotes adicionais de perfume, buquê e óleo e apresenta eventuais excedentes; quando o mesmo produto também é pedido diretamente, os dois usos dividem os mesmos lotes (Perfume 3 + Combo 5 = 1 lote de Perfume), e só o que sobra do consumo do Combo entra como venda. Pilão é contabilizado conforme a quantidade exibida nas receitas; não é presumido reutilizável. O tempo estimado soma o tempo de cada lote (pelo livro: 22 segundos nos perfumes, no Óleo, nas três Ervas e na Cesta de Pétalas; 25 no Fertilizante, no Combo, na Semente Melhorada, no Ramalhete Silvestre, nos quatro buquês e nos nove arranjos da Gazeta LI; 38 no Minhocário; 43 no Arco de Flores), incluindo ingredientes compostos quando habilitados.
 
 Fontes externas são opcionais; há fontes locais de fallback.
 
@@ -132,7 +132,7 @@ A edição LI (24 de dezembro de 1899) foi transcrita das telas enviadas em 24/1
 
 **Perfumes Silvestre e de Lavanda (24/12/2026).** Pelo livro, os dois rendem 3 por lote, não 1, e levam o dobro dos ingredientes anotados antes. O lucro bruto do lote é de $0,522 (pior caso), $0,769 (mediano) e $1,016 (melhor caso), igual nos dois.
 
-**Tempo por lote (24/12/2026).** O livro mostra 22 ou 25 segundos nas receitas que usavam 30, e 38 no Minhocário, que usava 45. Quinze foram corrigidas; falta ver a página da Semente Melhorada.
+**Tempo por lote (24/12/2026).** O livro mostra 22 ou 25 segundos nas receitas que usavam 30, e 38 no Minhocário, que usava 45. As dezesseis foram corrigidas: as 27 receitas estão conferidas com o livro.
 
 ## Gazeta Comercial, edição L (registro)
 
@@ -325,7 +325,7 @@ Além das oito receitas originais, conferidas com o livro, entram oito receitas:
 | Buquê de Girassóis | 2 | 25 s | Girassol 30, Linha de Algodão 3 |
 | Minhocário | 1 | 38 s | Madeira Beneficiada 4, Fibra Vegetal 4, Pregos 3 |
 | Ramalhete Silvestre | 10 | 25 s | Rosa 1, Girassol 1, Fibra Vegetal 1 |
-| Semente Melhorada | 100 | 30 s (a conferir) | Semente Selecionada 100, Embalagem de Papel 2, Húmus 10 |
+| Semente Melhorada | 100 | 25 s | Semente Selecionada 100, Embalagem de Papel 2, Húmus 10 |
 
 O livro chama o perfume de “Perfume Floral (Silvestre)”; a calculadora usa o nome da Gazeta, “Perfume Silvestre”, para ligar o preço de venda. As Sementes Melhoradas (de Milho, de Cana, de Pimenta e demais variedades) têm a mesma receita e entram como uma só, “Semente Melhorada”, com a faixa da Gazeta. Conforme confirmado pelo usuário, as duas sementes são cotadas por lote de 100: Semente Melhorada a $0,40–$0,60 o lote ($0,004–$0,006 por unidade) e Semente Selecionada a $1,00 o lote de 1.000 ($0,001 por unidade). Na edição XLIX, cada lote de 100 sementes melhoradas custa $0,244–$0,308 em ingredientes e vende $0,40–$0,60: lucro bruto de $0,092 (pior caso), $0,224 (mediano) e $0,356 (melhor caso).
 

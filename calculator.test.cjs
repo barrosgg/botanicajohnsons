@@ -1,5 +1,5 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const {calculate,recipes}=require('./app.js');
-test('twenty-seven unique recipes and empty selection',()=>{assert.equal(recipes.length,27);assert.equal(new Set(recipes.map(r=>r.id)).size,27);assert.deepEqual(calculate({}).totals,{});});
+test('twenty-seven unique recipes and empty selection',()=>{assert.equal(recipes.length,27);assert.equal(new Set(recipes.map(r=>r.id)).size,27);assert.ok(recipes.every(r=>r.time>=22&&r.time<=43));assert.deepEqual(calculate({}).totals,{});});
 test('rounds perfume to full batches',()=>{const r=calculate({perfume:8});assert.equal(r.units,14);assert.equal(r.totals.Rosa,10);assert.equal(r.totals['Frasco Vazio'],4);});
 test('fertilizer yields fifty units',()=>{const r=calculate({fertilizante:51});assert.equal(r.units,100);assert.equal(r.totals['Húmus'],30);assert.equal(r.totals['Saca Vazia'],2);});
 test('shared ingredients aggregate',()=>{const r=calculate({perfume:5,buque:5,oleo:5});assert.equal(r.totals.Rosa,15);assert.equal(r.totals.Girassol,20);assert.equal(r.totals['Frasco Vazio'],7);});
@@ -106,7 +106,7 @@ test('Perfume Silvestre and Ramalhete Silvestre follow the book',()=>{
 });
 test('improved seeds share one recipe yielding one hundred per batch',()=>{
  const r=calculate({sementeMelhorada:150});
- assert.deepEqual([r.units,r.batches,r.seconds],[200,2,60]);
+ assert.deepEqual([r.units,r.batches,r.seconds],[200,2,50]);
  assert.deepEqual(r.totals,{'Semente Selecionada':200,'Embalagem de Papel':4,'Húmus':20});
  const p=estimateProfit(calculate({sementeMelhorada:100}));
  // Sale 100 × $0.004–$0.006 (lot of 100 at $0.40–$0.60);
