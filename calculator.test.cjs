@@ -77,13 +77,13 @@ test('fertilizer and incense use new official costs without per-unit rounding',(
  assert.deepEqual(incense,{min:0.2205,median:0.2595,max:0.2985,priced:4,missing:[]});
 });
 
-test('Botica recipes follow the book: two bouquets per batch, one Perfume de Lavanda or Minhocário',()=>{
+test('Botica recipes follow the book: two bouquets per batch, three Perfume de Lavanda, one Minhocário',()=>{
  const r=calculate({perfumeLavanda:2,buqueRosas:1,buqueLavanda:1,buqueGirassois:1,minhocario:3});
  assert.deepEqual(r.totals,{'Lavanda':50,'Garrafa de Álcool':2,'Frasco Vazio':2,'Cera de Abelha':2,'Rosa':30,'Linha de Algodão':9,'Girassol':30,'Madeira Beneficiada':12,'Fibra Vegetal':12,'Pregos':9});
- assert.equal(r.units,11);assert.equal(r.batches,8);
- // Five 30-second batches plus three 45-second Minhocário batches.
- assert.equal(r.seconds,5*30+3*45);
- assert.equal(calculate({perfume:5,fertilizante:1}).seconds,60);
+ assert.equal(r.units,12);assert.equal(r.batches,7);
+ // Perfume 22 s, Rosas and Lavanda 25 s, Girassóis still at the default 30 s, plus three 45-second Minhocário batches.
+ assert.equal(r.seconds,22+2*25+30+3*45);
+ assert.equal(calculate({perfume:5,fertilizante:1}).seconds,22+25);
 });
 test('Botica recipes are fully priced from the Gazeta and origin tables',()=>{
  const cost=estimateCosts(calculate({minhocario:1}).totals);
@@ -96,7 +96,9 @@ test('Botica recipes are fully priced from the Gazeta and origin tables',()=>{
  assert.deepEqual(profit.missing,[]);
 });
 test('Perfume Silvestre and Ramalhete Silvestre follow the book',()=>{
- assert.deepEqual(calculate({perfumeSilvestre:2}).totals,{'Papoula-da-pradaria':10,'Milefólio':10,'Garrafa de Álcool':2,'Frasco Vazio':2,'Cera de Abelha':2});
+ const s=calculate({perfumeSilvestre:4});
+ assert.deepEqual([s.units,s.batches,s.seconds],[6,2,44]);
+ assert.deepEqual(s.totals,{'Papoula-da-pradaria':20,'Milefólio':20,'Garrafa de Álcool':4,'Frasco Vazio':4,'Cera de Abelha':4});
  const r=calculate({ramalhete:11});
  assert.deepEqual([r.units,r.batches,r.seconds],[20,2,60]);
  assert.deepEqual(r.totals,{'Rosa':2,'Girassol':2,'Fibra Vegetal':2});
@@ -123,7 +125,7 @@ test('expanded intermediates share batches with the same product ordered directl
  const r=calculate({perfume:3,combo:5},true);
  // 3 Perfumes ordered + 2 inside the combo fit in one batch of 7.
  assert.equal(r.production.filter(p=>p.name==='Perfume').reduce((n,p)=>n+p.batches,0),1);
- assert.deepEqual([r.batches,r.seconds,r.units],[4,120,13]);
+ assert.deepEqual([r.batches,r.seconds,r.units],[4,94,13]);
  const p=estimateProfit(r);
  // Revenue sells the 8 combos and the 5 remaining perfumes; the combo's 2 are consumed.
  // 8 × 20 (house price) + 5 × 13–18 cents.
@@ -133,10 +135,10 @@ test('profits subtract exact amounts and half cents round up when formatted',()=
  const {formatCost}=require('./app.js');
  assert.equal(formatCost(-0.005),'-$0,01');
  assert.equal(formatCost(1.665),'$1,67');
- // Median: 15 × (45.5 − 29.8) = 235.5 cents, exact, and charged half up.
+ // Median: 15 × 45.5 − 5 batches × 59.6 = 384.5 cents, exact, and charged half up.
  const median=estimateProfit(calculate({perfumeLavanda:15})).profit.median;
- assert.equal(median,2.355);
- assert.equal(formatCost(median),'$2,36');
+ assert.equal(median,3.845);
+ assert.equal(formatCost(median),'$3,85');
 });
 test('profit matrix crosses every sale scenario with every cost scenario',()=>{
  const r=calculate({combo:1});

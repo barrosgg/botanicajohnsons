@@ -2,22 +2,25 @@ const BotanicaData = (() => {
 const county = typeof module !== 'undefined' ? require('./county-prices.js') : CountyPrices;
 const recipes = [
  // Yields of Perfume, Óleo, Combo, the three Ervas and Buquê de Flores were measured on the shop's own chest log
- // (26 November to 23 December 2026); they used to be 5. Ervas Medicinais rests on three batches only.
- {id:'perfume',name:'Perfume',yield:7,ingredients:{'Rosa':5,'Garrafa de Álcool':2,'Frasco Vazio':2,'Cera de Abelha':2,'Girassol':5}},
- {id:'oleo',name:'Óleo de Girassol',yield:6,ingredients:{'Mel':5,'Frasco Vazio':5,'Girassol':5}},
- {id:'fertilizante',name:'Fertilizante',yield:50,ingredients:{'Húmus':15,'Esterco':15,'Saca Vazia':1}},
- {id:'combo',name:'Combo Botânicos',yield:8,ingredients:{'Perfume':2,'Buquê de Flores':2,'Óleo de Girassol':2,'Caixa de Madeira':1}},
- {id:'defumacao',name:'Ervas para Defumação',yield:8,ingredients:{'Tabaco':5,'Sálvia-beija-flor':5,'Hortelã-brava':5,'Embalagem de Papel':2}},
- {id:'aromaticas',name:'Ervas Aromáticas',yield:7,ingredients:{'Orégano':5,'Sálvia-beija-flor':5,'Tomilho':5,'Embalagem de Papel':2,'Pilão':1}},
- {id:'medicinais',name:'Ervas Medicinais',yield:9,ingredients:{'Milefólio':5,'Ginseng do Alasca':5,'Tanaceto':5,'Pilão':1,'Embalagem de Papel':1}},
- {id:'buque',name:'Buquê de Flores',yield:7,ingredients:{'Rosa':10,'Papoula-da-pradaria':10,'Girassol':10,'Linha de Algodão':5}},
+ // (26 November to 23 December 2026) and confirmed by the in-game book on 24 December; they used to be 5.
+ // `time` is the book's seconds per batch. Buquê de Girassóis, Ramalhete Silvestre and Semente Melhorada still use
+ // the old default of 30, because their page of the book has not been seen yet.
+ {id:'perfume',name:'Perfume',yield:7,time:22,ingredients:{'Rosa':5,'Garrafa de Álcool':2,'Frasco Vazio':2,'Cera de Abelha':2,'Girassol':5}},
+ {id:'oleo',name:'Óleo de Girassol',yield:6,time:22,ingredients:{'Mel':5,'Frasco Vazio':5,'Girassol':5}},
+ {id:'fertilizante',name:'Fertilizante',yield:50,time:25,ingredients:{'Húmus':15,'Esterco':15,'Saca Vazia':1}},
+ {id:'combo',name:'Combo Botânicos',yield:8,time:25,ingredients:{'Perfume':2,'Buquê de Flores':2,'Óleo de Girassol':2,'Caixa de Madeira':1}},
+ {id:'defumacao',name:'Ervas para Defumação',yield:8,time:22,ingredients:{'Tabaco':5,'Sálvia-beija-flor':5,'Hortelã-brava':5,'Embalagem de Papel':2}},
+ {id:'aromaticas',name:'Ervas Aromáticas',yield:7,time:22,ingredients:{'Orégano':5,'Sálvia-beija-flor':5,'Tomilho':5,'Embalagem de Papel':2,'Pilão':1}},
+ {id:'medicinais',name:'Ervas Medicinais',yield:9,time:22,ingredients:{'Milefólio':5,'Ginseng do Alasca':5,'Tanaceto':5,'Pilão':1,'Embalagem de Papel':1}},
+ {id:'buque',name:'Buquê de Flores',yield:7,time:25,ingredients:{'Rosa':10,'Papoula-da-pradaria':10,'Girassol':10,'Linha de Algodão':5}},
  // Botica recipes from the in-game book. The book's "Perfume Floral (Silvestre)" is
  // the Gazeta's "Perfume Silvestre", so it uses the Gazeta name to share its price.
- {id:'perfumeSilvestre',name:'Perfume Silvestre',yield:1,ingredients:{'Papoula-da-pradaria':5,'Milefólio':5,'Garrafa de Álcool':1,'Frasco Vazio':1,'Cera de Abelha':1}},
- {id:'perfumeLavanda',name:'Perfume de Lavanda',yield:1,ingredients:{'Lavanda':10,'Garrafa de Álcool':1,'Frasco Vazio':1,'Cera de Abelha':1}},
+ // Both perfumes make three per batch (corrected on 24 December 2026; they used to be 1, with half the ingredients).
+ {id:'perfumeSilvestre',name:'Perfume Silvestre',yield:3,time:22,ingredients:{'Papoula-da-pradaria':10,'Milefólio':10,'Garrafa de Álcool':2,'Frasco Vazio':2,'Cera de Abelha':2}},
+ {id:'perfumeLavanda',name:'Perfume de Lavanda',yield:3,time:22,ingredients:{'Lavanda':20,'Garrafa de Álcool':2,'Frasco Vazio':2,'Cera de Abelha':2}},
  // The book makes two of each of these three bouquets per batch (corrected on 24 December 2026).
- {id:'buqueRosas',name:'Buquê de Rosas',yield:2,ingredients:{'Rosa':30,'Linha de Algodão':3}},
- {id:'buqueLavanda',name:'Buquê de Lavanda',yield:2,ingredients:{'Lavanda':30,'Linha de Algodão':3}},
+ {id:'buqueRosas',name:'Buquê de Rosas',yield:2,time:25,ingredients:{'Rosa':30,'Linha de Algodão':3}},
+ {id:'buqueLavanda',name:'Buquê de Lavanda',yield:2,time:25,ingredients:{'Lavanda':30,'Linha de Algodão':3}},
  {id:'buqueGirassois',name:'Buquê de Girassóis',yield:2,ingredients:{'Girassol':30,'Linha de Algodão':3}},
  {id:'minhocario',name:'Minhocário',yield:1,time:45,ingredients:{'Madeira Beneficiada':4,'Fibra Vegetal':4,'Pregos':3}},
  {id:'ramalhete',name:'Ramalhete Silvestre',yield:10,ingredients:{'Rosa':1,'Girassol':1,'Fibra Vegetal':1}},
